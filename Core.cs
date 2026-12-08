@@ -617,6 +617,10 @@ static class Jobs
         // acento ou símbolo ("Música", "＞") chegavam embaralhados e o caminho do arquivo não batia.
         var a = new List<string> { "--newline", "--windows-filenames", "--no-overwrites", "--no-playlist", "--encoding", "utf-8" };
         a.AddRange(PoliteArgs());
+        // --embed-metadata: grava DENTRO do arquivo o título, a data e o LINK de origem (no campo "comment").
+        // Assim, mesmo que o arquivo seja renomeado e perca o [ID] do nome, a futura biblioteca
+        // consegue descobrir de onde ele veio lendo os metadados.
+        a.Add("--embed-metadata");
         a.AddRange(FormatArgs(format));
         // Plano B: usa o login do navegador (cookies). Para o YouTube você vira "uma pessoa logada",
         // e não um programa anônimo. Só é usado na repescagem de vídeos bloqueados (veja Web).
