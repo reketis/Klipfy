@@ -1,0 +1,200 @@
+<!-- ===================================================================================== -->
+<!-- App.xaml  =  CONFIGURAÇÃO GLOBAL DO APLICATIVO + BIBLIOTECA DE CORES E ESTILOS          -->
+<!-- Tudo que é declarado em Application.Resources fica disponível para TODAS as janelas.    -->
+<!-- É o "CSS" do Klipfy: mude uma cor aqui e ela muda no programa inteiro.                  -->
+<!-- ===================================================================================== -->
+
+<!-- x:Class liga este XAML à classe App do App.xaml.cs. -->
+<!-- StartupUri="MainWindow.xaml" = qual janela abrir quando o programa inicia (no modo normal, sem argumentos). -->
+<Application x:Class="Klipfy.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+
+        <!-- Cores -->
+        <!-- SolidColorBrush = um "pincel" de cor sólida. x:Key é o nome pelo qual os outros arquivos o chamam: {StaticResource BgBrush}. -->
+        <!-- Cores em hexadecimal #RRGGBB (vermelho, verde, azul). Tema escuro com destaque ciano. -->
+        <!-- Fundo da janela -->
+        <SolidColorBrush x:Key="BgBrush" Color="#0B0F17"/>
+        <!-- Fundo dos painéis -->
+        <SolidColorBrush x:Key="PanelBrush" Color="#121826"/>
+        <!-- Fundo da aba selecionada -->
+        <SolidColorBrush x:Key="Panel2Brush" Color="#182032"/>
+        <!-- Bordas -->
+        <SolidColorBrush x:Key="LineBrush" Color="#243049"/>
+        <!-- Texto principal -->
+        <SolidColorBrush x:Key="TextBrush" Color="#E8EDF7"/>
+        <!-- Texto secundário (cinza) -->
+        <SolidColorBrush x:Key="MutedBrush" Color="#8A96AD"/>
+        <!-- Cor de destaque do app (ciano) -->
+        <SolidColorBrush x:Key="CyanBrush" Color="#22D3EE"/>
+        <!-- Etapas e avisos -->
+        <SolidColorBrush x:Key="YellowBrush" Color="#FBBF24"/>
+        <!-- Sucesso -->
+        <SolidColorBrush x:Key="GreenBrush" Color="#34D399"/>
+        <!-- Erro -->
+        <SolidColorBrush x:Key="RedBrush" Color="#F87171"/>
+        <!-- Fundo e texto da caixa de log -->
+        <SolidColorBrush x:Key="LogBgBrush" Color="#070A10"/>
+        <SolidColorBrush x:Key="LogTextBrush" Color="#AAB4C8"/>
+        <!-- Texto escuro usado sobre botões coloridos -->
+        <SolidColorBrush x:Key="DarkTextBrush" Color="#04202A"/>
+
+        <!-- Botões -->
+        <!-- Style com x:Key = estilo "nomeado": só vale para quem pedir Style="{StaticResource Btn}". -->
+        <!-- TargetType="Button" = para quais controles serve. Cada Setter define uma propriedade padrão. -->
+        <Style x:Key="Btn" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource CyanBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource DarkTextBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Padding" Value="22,11"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <!-- Template = redesenha o botão do zero (troca o visual cinza padrão do Windows por um retângulo arredondado). -->
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <!-- TemplateBinding = "use o valor que o botão tiver nesta propriedade". Assim Background, Padding etc. continuam configuráveis. -->
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <!-- ContentPresenter = o lugar onde entra o conteúdo do botão (o texto). -->
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <!-- Triggers = reações automáticas a mudanças de estado, sem código C#. -->
+                        <ControlTemplate.Triggers>
+                            <!-- Mouse em cima: fica um pouco transparente. -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <!-- Desabilitado (durante uma tarefa): bem apagado. -->
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.4"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- BasedOn = herda tudo do estilo Btn e só troca o que está listado. -->
+        <!-- Botão "fantasma": fundo transparente com borda. -->
+        <Style x:Key="GhostBtn" TargetType="Button" BasedOn="{StaticResource Btn}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <!-- Botão verde (Atualizar) -->
+        <Style x:Key="GreenBtn" TargetType="Button" BasedOn="{StaticResource Btn}">
+            <Setter Property="Background" Value="{StaticResource GreenBrush}"/>
+        </Style>
+        <!-- Botão vermelho (Desinstalar) -->
+        <Style x:Key="RedBtn" TargetType="Button" BasedOn="{StaticResource Btn}">
+            <Setter Property="Background" Value="{StaticResource RedBrush}"/>
+            <Setter Property="Foreground" Value="#2A0A0A"/>
+        </Style>
+
+        <!-- Caixa de texto -->
+        <!-- Este Style NÃO tem x:Key: vira o estilo PADRÃO de todos os TextBox do programa. -->
+        <Style TargetType="TextBox">
+            <Setter Property="Background" Value="{StaticResource BgBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <!-- CaretBrush = cor do cursor piscando. -->
+            <Setter Property="CaretBrush" Value="{StaticResource CyanBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,10"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <!-- PART_ContentHost: nome OBRIGATÓRIO. É onde o WPF coloca o texto digitável do TextBox. -->
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- Com o cursor dentro da caixa, a borda fica ciano. -->
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource CyanBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Opções (formato / destino) -->
+        <!-- Estilo "Card": faz um RadioButton parecer um cartão clicável (sem a bolinha redonda padrão). -->
+        <Style x:Key="Card" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,0,8,8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bd" Background="{StaticResource BgBrush}"
+                                BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                                CornerRadius="10" Padding="14,9">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <!-- Mouse em cima: borda cinza clara. -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource MutedBrush}"/>
+                            </Trigger>
+                            <!-- Marcado: fundo azulado, borda e texto ciano. Como este trigger vem DEPOIS do outro, ele vence. -->
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#0E2230"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource CyanBrush}"/>
+                                <Setter Property="Foreground" Value="{StaticResource CyanBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Abas -->
+        <!-- Estilo "Tab": outro RadioButton disfarçado, agora de aba. Sem borda; a aba marcada ganha fundo mais claro. -->
+        <Style x:Key="Tab" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bd" Background="Transparent" CornerRadius="8" Padding="12,10" Margin="2">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource Panel2Brush}"/>
+                                <Setter Property="Foreground" Value="{StaticResource CyanBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Rótulo pequeno -->
+        <!-- Estilo "Cap" (de "caption"): os rótulos em caixa-alta pequenos (FORMATO, DESTINO, LINK DO VÍDEO). -->
+        <Style x:Key="Cap" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}"/>
+            <Setter Property="Margin" Value="0,16,0,6"/>
+        </Style>
+
+    </Application.Resources>
+</Application>

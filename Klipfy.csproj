@@ -1,0 +1,31 @@
+<!-- Klipfy.csproj = a "receita" do projeto. O .NET lê este arquivo para saber COMO compilar. -->
+<!-- Sdk="Microsoft.NET.Sdk": usa o kit padrão do .NET, que já sabe compilar todos os .cs e .xaml da pasta sozinho. -->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- WinExe = programa com janela (sem console preto). "Exe" abriria um console junto. -->
+    <OutputType>WinExe</OutputType>
+    <!-- Versão do .NET: 8, específica para Windows (necessário para o WPF). -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- Liga o WPF (System.Windows, XAML). -->
+    <UseWPF>true</UseWPF>
+    <!-- Nullable: o compilador avisa quando algo que pode ser null é usado sem checar. É por isso que o código tem "string?" e "!". -->
+    <Nullable>enable</Nullable>
+    <!-- ImplicitUsings: adiciona sozinho vários "using" comuns (System, System.Linq, System.IO...). -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Nome do arquivo gerado: Klipfy.exe (a pasta se chama KlipfyVexa, mas o programa se chama Klipfy). -->
+    <AssemblyName>Klipfy</AssemblyName>
+    <!-- Namespace padrão do projeto. -->
+    <RootNamespace>Klipfy</RootNamespace>
+    <!-- Ícone do arquivo .exe no Windows (o que aparece no Explorer e na barra de tarefas). -->
+    <ApplicationIcon>klipfy.ico</ApplicationIcon>
+    <!-- Versão do programa. -->
+    <Version>2.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Resource = embute o ícone DENTRO do .exe. É o que permite Icon="klipfy.ico" funcionar no MainWindow.xaml. -->
+    <Resource Include="klipfy.ico" />
+  </ItemGroup>
+
+</Project>

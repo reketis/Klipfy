@@ -1,0 +1,213 @@
+<!-- ===================================================================================== -->
+<!-- MainWindow.xaml  =  O DESENHO DA JANELA PRINCIPAL                                       -->
+<!-- XAML é uma linguagem de marcação (parecida com HTML) que descreve a interface.         -->
+<!-- Cada tag é um objeto: <Button> cria um botão, <TextBox> cria uma caixa de texto.       -->
+<!-- O comportamento (o que acontece ao clicar) fica em MainWindow.xaml.cs.                  -->
+<!-- Regra de ouro: x:Name="Algo" cria uma variável chamada Algo no código C#.              -->
+<!-- Atenção: comentários em XAML usam as marcas de abrir e fechar do HTML, e não podem      -->
+<!-- ter dois hífens seguidos no meio do texto.                                              -->
+<!-- ===================================================================================== -->
+
+<!-- Elemento raiz: a janela. x:Class liga este XAML à classe C# Klipfy.MainWindow. -->
+<!-- Os xmlns são "dicionários" de tags: o primeiro traz Window, Button, Grid...; o segundo traz o prefixo x: (x:Name, x:Class, x:Key). -->
+<!-- Width/Height = tamanho inicial; MinWidth/MinHeight = tamanho mínimo ao redimensionar. -->
+<!-- Background e Foreground usam {StaticResource ...}: pegam cores do App.xaml pelo nome (x:Key). -->
+<!-- KeyDown, Closing e Loaded ligam eventos aos métodos de mesmo nome no .cs. -->
+<Window x:Class="Klipfy.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KLIPFY - Media Converter &amp; Downloader PRO"
+        Width="980" Height="800" MinWidth="760" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Icon="klipfy.ico"
+        Background="{StaticResource BgBrush}"
+        Foreground="{StaticResource TextBrush}"
+        FontFamily="Segoe UI" FontSize="14"
+        KeyDown="Window_KeyDown" Closing="Window_Closing" Loaded="Window_Loaded">
+
+    <!-- Grid = layout em linhas e colunas. Margin=22 deixa uma folga em volta de tudo. -->
+    <Grid Margin="22">
+        <!-- 4 linhas: 0 cabeçalho (Auto = tamanho do conteúdo), 1 abas (Auto), 2 conteúdo (* = ocupa o espaço que sobrar), 3 log (Auto). -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <!-- Linha 0 do Grid de fora. Dentro dele, duas colunas: esquerda (*, cresce) com o título e direita (Auto) com os selos. -->
+        <Grid Grid.Row="0" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <!-- Coluna esquerda: nome do app e subtítulo, um embaixo do outro (StackPanel empilha). -->
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="KLIPFY" FontSize="34" FontWeight="ExtraBold" Foreground="{StaticResource CyanBrush}"/>
+                <TextBlock Text="MEDIA CONVERTER &amp; DOWNLOADER PRO   ·   F11 = tela cheia" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+            </StackPanel>
+            <!-- Coluna direita: os selos "yt-dlp ✓" e "ffmpeg ✓" e o botão Instalar, lado a lado (Orientation=Horizontal). -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <!-- Border com CornerRadius = retângulo de cantos arredondados. -->
+                <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="10,3" Margin="0,0,8,0">
+                    <!-- TxtYt: o código C# (RefreshDeps) troca o texto e a cor dele. -->
+                    <TextBlock x:Name="TxtYt" Text="yt-dlp …" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                </Border>
+                <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="10,3" Margin="0,0,10,0">
+                    <TextBlock x:Name="TxtFf" Text="ffmpeg …" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                </Border>
+                <!-- Começa invisível (Collapsed); o código só o mostra se faltar yt-dlp ou ffmpeg. -->
+                <Button x:Name="BtnInstall" Content="Instalar" Style="{StaticResource GhostBtn}" Padding="12,5" Margin="0" Visibility="Collapsed" Click="BtnInstall_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Abas -->
+        <!-- Linha 1. As "abas" são na verdade RadioButtons com visual personalizado (estilo "Tab" do App.xaml). -->
+        <Border Grid.Row="1" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="12" Padding="4" Margin="0,0,0,16">
+            <!-- UniformGrid com 3 colunas = três células do mesmo tamanho. -->
+            <UniformGrid Columns="3">
+                <!-- GroupName="tabs": só uma fica marcada. Tag="web" etc. é o "nome" da aba lido no código (Tab_Checked). -->
+                <!-- Uma aba só de download: a plataforma é descoberta pelo link (YouTube, TikTok, Instagram...). -->
+                <RadioButton Style="{StaticResource Tab}" GroupName="tabs" Tag="web" Content="⬇  Baixar vídeos" Checked="Tab_Checked"/>
+                <RadioButton Style="{StaticResource Tab}" GroupName="tabs" Tag="local" Content="🎞  Converter arquivo" Checked="Tab_Checked"/>
+                <RadioButton Style="{StaticResource Tab}" GroupName="tabs" Tag="tools" Content="⚙  Ferramentas" Checked="Tab_Checked"/>
+            </UniformGrid>
+        </Border>
+
+        <!-- Conteúdo -->
+        <!-- Linha 2 (a que cresce). ScrollViewer cria barra de rolagem se o conteúdo não couber na altura. -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+
+                <!-- Painel principal -->
+                <!-- MainPane: aparece nas abas Baixar e Converter (o código esconde na aba Ferramentas). -->
+                <Border x:Name="MainPane" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="20" Margin="0,0,0,14">
+                    <StackPanel>
+                        <!-- Título e dica: vazios aqui; SetTab() preenche conforme a aba. -->
+                        <TextBlock x:Name="TitleText" FontSize="18" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="HintText" Foreground="{StaticResource MutedBrush}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0"/>
+
+                        <!-- Rótulo do campo (LINK DO VÍDEO / ARQUIVO) com o estilo pequeno "Cap". -->
+                        <TextBlock x:Name="InLabel" Style="{StaticResource Cap}"/>
+                        <!-- Campo de entrada + botão Procurar, em duas colunas. -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <!-- TxtInput: onde você cola o(s) link(s) ou o caminho. PreviewKeyDown captura o Enter ANTES da caixa. -->
+                            <!-- Na aba web aceita várias linhas (AcceptsReturn é ligado pelo código em SetTab). MaxHeight + rolagem para listas grandes. -->
+                            <TextBox x:Name="TxtInput" Grid.Column="0" PreviewKeyDown="TxtInput_KeyDown"
+                                     TextWrapping="NoWrap" MaxHeight="160" VerticalScrollBarVisibility="Auto"/>
+                            <!-- Só aparece na aba "Converter arquivo". -->
+                            <Button x:Name="BtnBrowse" Grid.Column="1" Content="📁  Procurar…" Style="{StaticResource GhostBtn}" Margin="8,0,0,0" Visibility="Collapsed" Click="BtnBrowse_Click"/>
+                        </Grid>
+
+                        <TextBlock Text="FORMATO" Style="{StaticResource Cap}"/>
+                        <!-- WrapPanel = alinha os itens lado a lado e quebra para a linha de baixo quando falta espaço. -->
+                        <!-- PnlFormats nasce VAZIO: os cartões de formato são criados pelo código (SetTab). -->
+                        <WrapPanel x:Name="PnlFormats"/>
+
+                        <TextBlock Text="DESTINO" Style="{StaticResource Cap}"/>
+                        <!-- Quatro opções de destino. GroupName="dest" = só uma marcada. IsChecked=True = a inicial. -->
+                        <!-- Todas usam o mesmo Click="Dest_Click"; o código descobre qual foi pelo parâmetro sender. -->
+                        <WrapPanel>
+                            <RadioButton x:Name="RdDownloads" Style="{StaticResource Card}" GroupName="dest" IsChecked="True" Content="Downloads" Click="Dest_Click"/>
+                            <RadioButton x:Name="RdDesktop" Style="{StaticResource Card}" GroupName="dest" Content="Área de Trabalho" Click="Dest_Click"/>
+                            <RadioButton x:Name="RdApp" Style="{StaticResource Card}" GroupName="dest" Content="Pasta Downloads ao lado do programa" Click="Dest_Click"/>
+                            <RadioButton x:Name="RdCustom" Style="{StaticResource Card}" GroupName="dest" Content="Outra pasta…" Click="Dest_Click"/>
+                        </WrapPanel>
+                        <!-- Caixa da pasta personalizada: invisível até marcar "Outra pasta…". -->
+                        <Grid x:Name="PnlCustom" Visibility="Collapsed">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="TxtCustom" Grid.Column="0"/>
+                            <Button x:Name="BtnPickFolder" Grid.Column="1" Content="📁  Escolher pasta…" Style="{StaticResource GhostBtn}" Margin="8,0,0,0" Click="BtnPickFolder_Click"/>
+                        </Grid>
+
+                        <!-- Botões de ação. Cancelar e Abrir pasta começam invisíveis; o código os mostra no momento certo. -->
+                        <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                            <Button x:Name="BtnGo" Content="Iniciar" Style="{StaticResource Btn}" Click="BtnGo_Click"/>
+                            <Button x:Name="BtnCancel" Content="Cancelar" Style="{StaticResource GhostBtn}" Visibility="Collapsed" Click="BtnCancel_Click"/>
+                            <Button x:Name="BtnOpen" Content="📂  Abrir pasta" Style="{StaticResource GhostBtn}" Visibility="Collapsed" Click="BtnOpen_Click"/>
+                            <!-- Aparece quando existe falhas.txt (links que a fila não conseguiu baixar). -->
+                            <Button x:Name="BtnRetry" Content="↻  Tentar os que falharam" Style="{StaticResource GhostBtn}" Visibility="Collapsed" Click="BtnRetry_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Ferramentas -->
+                <!-- ToolsPane: a aba Ferramentas. Começa invisível. 3 colunas, um "card" em cada. -->
+                <!-- IMPORTANTE: SetBusy() no C# assume a estrutura Border > StackPanel > Button. Se mudar este layout, ajuste lá. -->
+                <UniformGrid x:Name="ToolsPane" Columns="3" Visibility="Collapsed" Margin="0,0,0,14">
+                    <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="18" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="Atualizar motor" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="Atualiza o yt-dlp. Faça isso se algum site parar de funcionar." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,4,0,14"/>
+                            <!-- Tag="update" é a operação enviada ao motor (Tool_Click lê a Tag). Os 3 botões usam o mesmo handler. -->
+                            <Button Content="Atualizar yt-dlp" Tag="update" Style="{StaticResource GreenBtn}" HorizontalAlignment="Left" Click="Tool_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="18" Margin="0,0,10,0">
+                        <StackPanel>
+                            <TextBlock Text="Instalar dependências" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="Instala yt-dlp e FFmpeg (via winget) se estiverem faltando." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,4,0,14"/>
+                            <Button Content="Instalar" Tag="install" Style="{StaticResource Btn}" HorizontalAlignment="Left" Click="Tool_Click"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="18">
+                        <StackPanel>
+                            <TextBlock Text="Desinstalar" FontSize="16" FontWeight="SemiBold"/>
+                            <TextBlock Text="Remove yt-dlp e FFmpeg instalados pelo winget." TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,4,0,14"/>
+                            <Button Content="Desinstalar tudo" Tag="uninstall" Style="{StaticResource RedBtn}" HorizontalAlignment="Left" Click="Tool_Click"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- Plano B contra bloqueio: escolhe o navegador cujos cookies a repescagem usa. -->
+                <!-- Fica FORA do UniformGrid porque não tem botão de ação (SetBusy percorre os cards de lá). -->
+                <Border x:Name="CookiePane" Visibility="Collapsed" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="18" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Plano B contra bloqueio (cookies do navegador)" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,4,0,10"
+                                   Text="Se o YouTube bloquear por suspeita de robô, a repescagem tenta de novo usando o login do navegador escolhido. Só é usado nos vídeos bloqueados. Firefox funciona melhor; Chrome, Edge e Brave precisam estar FECHADOS. Dica: use uma conta Google secundária nesse navegador."/>
+                        <WrapPanel x:Name="PnlCookies">
+                            <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="" Content="Desligado" Click="Cookie_Click"/>
+                            <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="firefox" Content="Firefox" Click="Cookie_Click"/>
+                            <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="chrome" Content="Chrome" Click="Cookie_Click"/>
+                            <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="edge" Content="Edge" Click="Cookie_Click"/>
+                            <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="brave" Content="Brave" Click="Cookie_Click"/>
+                            <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="opera" Content="Opera" Click="Cookie_Click"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Progresso -->
+        <!-- Linha 3: painel de log, invisível até a primeira execução (RunAsync o mostra). -->
+        <Border x:Name="LogCard" Grid.Row="3" Visibility="Collapsed" Background="{StaticResource PanelBrush}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="14" Padding="16">
+            <StackPanel>
+                <!-- TxtProg: mostra a linha crua de progresso (ex.: "[download] 45.3% of 10MiB"). Consolas = fonte monoespaçada. -->
+                <TextBlock x:Name="TxtProg" FontFamily="Consolas" FontSize="12" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis" MinHeight="18"/>
+                <!-- Pb: barra de progresso de 0 a 100. O código altera Pb.Value e Pb.IsIndeterminate. -->
+                <ProgressBar x:Name="Pb" Height="8" Minimum="0" Maximum="100" Margin="0,6,0,10"
+                             Foreground="{StaticResource CyanBrush}" Background="{StaticResource BgBrush}" BorderBrush="{StaticResource LineBrush}"/>
+                <!-- TxtLog: caixa de texto somente leitura que aceita linhas coloridas (RichTextBox). -->
+                <RichTextBox x:Name="TxtLog" Height="200" IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                             Background="{StaticResource LogBgBrush}" Foreground="{StaticResource LogTextBrush}"
+                             BorderBrush="{StaticResource LineBrush}" FontFamily="Consolas" FontSize="12.5" Padding="8">
+                    <RichTextBox.Document>
+                        <!-- FlowDocument = o "papel" onde o RichTextBox guarda o texto. PagePadding=0 tira a margem interna. -->
+                        <FlowDocument PagePadding="0"/>
+                    </RichTextBox.Document>
+                </RichTextBox>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>
