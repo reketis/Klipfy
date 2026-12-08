@@ -5,11 +5,11 @@
 <!-- ===================================================================================== -->
 
 <!-- x:Class liga este XAML à classe App do App.xaml.cs. -->
-<!-- StartupUri="MainWindow.xaml" = qual janela abrir quando o programa inicia (no modo normal, sem argumentos). -->
+<!-- Sem StartupUri: quem decide qual janela abrir (modo usuário ou modo dev) é o OnStartup em App.xaml.cs. -->
 <Application x:Class="Klipfy.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             StartupUri="MainWindow.xaml">
+             >
     <Application.Resources>
 
         <!-- Cores -->

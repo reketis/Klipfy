@@ -52,6 +52,10 @@ public partial class App : Application
         if (e.Args.Length == 0)
         {
             base.OnStartup(e);
+            // Abre a interface salva: "user" (padrão) ou "dev".
+            Window w = Settings.UiMode == "dev" ? new MainWindow() : new UserWindow();
+            MainWindow = w;
+            w.Show();
             return;
         }
 
@@ -93,6 +97,20 @@ public partial class App : Application
         // Encerra o app devolvendo o "código de saída": 0 = sucesso, 1 = falha.
         // Quem chamou o Klipfy.exe pode ler esse número para saber se deu certo.
         Shutdown(sucesso ? 0 : 1);
+    }
+
+    /// <summary>
+    /// Troca entre o modo usuário e o modo dev: salva a escolha, abre a outra janela e fecha a atual.
+    /// A nova janela é aberta ANTES de fechar a antiga: se fechasse primeiro, o app ficaria sem
+    /// nenhuma janela e o WPF encerraria o programa.
+    /// </summary>
+    public static void SwitchMode(string mode, Window from)
+    {
+        Settings.UiMode = mode;
+        Window w = mode == "dev" ? new MainWindow() : new UserWindow();
+        Current.MainWindow = w;
+        w.Show();
+        from.Close();
     }
 
     // Grava o erro no crash.log e (opcionalmente) mostra uma caixa de mensagem.

@@ -87,6 +87,37 @@ static class Settings
     // Navegadores que o yt-dlp sabe ler: "" (desligado), "firefox", "chrome", "edge", "brave", "opera".
     static readonly string[] Allowed = { "", "firefox", "chrome", "edge", "brave", "opera" };
 
+    static string UiModeFile => Path.Combine(Dir, "modo-interface.txt");
+    static string FolderFile => Path.Combine(Dir, "pasta-downloads.txt");
+    static string UpdateFile => Path.Combine(Dir, "ultima-atualizacao.txt");
+
+    static string Read(string file)
+    {
+        try { return File.Exists(file) ? File.ReadAllText(file).Trim() : ""; } catch { return ""; }
+    }
+    static void Write(string file, string value)
+    {
+        try { Directory.CreateDirectory(Dir); File.WriteAllText(file, value); } catch { }
+    }
+
+    /// <summary>Qual interface abre: "user" (padrão, simples) ou "dev" (completa, com log cru).</summary>
+    public static string UiMode
+    {
+        get => Read(UiModeFile) == "dev" ? "dev" : "user";
+        set => Write(UiModeFile, value == "dev" ? "dev" : "user");
+    }
+
+    /// <summary>Pasta escolhida para os downloads no modo usuário. "" = Downloads do Windows.</summary>
+    public static string DownloadFolder
+    {
+        get => Read(FolderFile);
+        set => Write(FolderFile, value ?? "");
+    }
+
+    /// <summary>O yt-dlp já foi atualizado hoje? (mesmo arquivo que o modo dev usa)</summary>
+    public static bool UpdatedToday => Read(UpdateFile) == DateTime.Now.ToString("yyyy-MM-dd");
+    public static void MarkUpdatedToday() => Write(UpdateFile, DateTime.Now.ToString("yyyy-MM-dd"));
+
     /// <summary>Navegador usado como "plano B" quando o YouTube bloqueia. "" = desligado.</summary>
     public static string CookieBrowser
     {
@@ -863,6 +894,12 @@ static class Jobs
         int total = queue.Count;
         // Numeração "001 - " só faz sentido com mais de um vídeo.
         string Prefix(QueueItem q) => total > 1 ? $"{q.Number:000} - " : "";
+        // Eventos "estruturados" para a interface de usuário montar a lista bonitinha:
+        //   QUEUE  total
+        //   ITEM   número|total|link            (começou um item)
+        //   RESULT status|link|arquivo           (terminou um item)
+        // O modo dev simplesmente ignora esses tipos.
+        await o.Send("QUEUE", total.ToString());
 
         // Pastas que receberam arquivos (para o botão "Abrir pasta" no fim).
         var usedFolders = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -874,6 +911,7 @@ static class Jobs
             var plat = Platform(q.Url);
             var folder = Path.Combine(dest, plat);           // ex.: Downloads\TikTok
             Directory.CreateDirectory(folder);
+            await o.Send("ITEM", $"{q.Number}|{total}|{q.Url}");
 
             var (st, file) = await DownloadOne(yt, q.Url, req.Format, folder, Prefix(q), o, ct, cookieBrowser);
             // Plano B para achar o arquivo: se o caminho lido do yt-dlp não existe no disco
@@ -887,6 +925,7 @@ static class Jobs
                 await o.Send("FILE", file);
             }
             if (st is DlStatus.Ok or DlStatus.Skipped) usedFolders.Add(folder);
+            await o.Send("RESULT", $"{st}|{q.Url}|{file ?? ""}");
             return st;
         }
 

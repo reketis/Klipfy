@@ -358,6 +358,13 @@ public partial class MainWindow : Window
         await RunAsync(new RunRequest(op, null, null, null, null));
     }
 
+    // Troca para o modo usuário (só quando nada está rodando, senão fechar a janela cancelaria o download).
+    void BtnUserMode_Click(object sender, RoutedEventArgs e)
+    {
+        if (_busy) { MessageBox.Show(this, "Espere a tarefa atual terminar (ou cancele) para trocar de modo.", "Klipfy"); return; }
+        App.SwitchMode("user", this);
+    }
+
     // Botão Cancelar: "?." só chama Cancel se _cts não for null. Isso aciona o ct.Register em RunProcess, que mata o processo.
     void BtnCancel_Click(object sender, RoutedEventArgs e) => _cts?.Cancel();
 
@@ -420,6 +427,7 @@ public partial class MainWindow : Window
         BtnGo.IsEnabled = !b;
         BtnInstall.IsEnabled = !b;
         BtnRetry.IsEnabled = !b;
+        BtnUserMode.IsEnabled = !b;
         // Para cada card da aba Ferramentas, pega o primeiro Button dentro e habilita/desabilita.
         // Isso depende da estrutura exata do XAML (Border > StackPanel > Button): frágil se mudar o layout.
         // Versão tolerante: só mexe nos cards que realmente têm botão.

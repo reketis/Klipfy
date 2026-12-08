@@ -16,7 +16,7 @@
 <Window x:Class="Klipfy.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="KLIPFY - Media Converter &amp; Downloader PRO"
+        Title="KLIPFY - Modo dev"
         Width="980" Height="800" MinWidth="760" MinHeight="560"
         WindowStartupLocation="CenterScreen"
         Icon="klipfy.ico"
@@ -58,7 +58,9 @@
                     <TextBlock x:Name="TxtFf" Text="ffmpeg …" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
                 </Border>
                 <!-- Começa invisível (Collapsed); o código só o mostra se faltar yt-dlp ou ffmpeg. -->
-                <Button x:Name="BtnInstall" Content="Instalar" Style="{StaticResource GhostBtn}" Padding="12,5" Margin="0" Visibility="Collapsed" Click="BtnInstall_Click"/>
+                <Button x:Name="BtnInstall" Content="Instalar" Style="{StaticResource GhostBtn}" Padding="12,5" Margin="0,0,10,0" Visibility="Collapsed" Click="BtnInstall_Click"/>
+                <!-- Volta para a interface simples (modo usuário). -->
+                <Button x:Name="BtnUserMode" Content="👤  Modo usuário" Style="{StaticResource GhostBtn}" Padding="12,5" Margin="0" Click="BtnUserMode_Click"/>
             </StackPanel>
         </Grid>
 
