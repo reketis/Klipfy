@@ -352,6 +352,8 @@ static class DownloadEngine
     static bool LooksLikePlaylist(string url)
     {
         var u = url.ToLowerInvariant();
+        // "ytsearch5:nome" = os 5 primeiros resultados da busca: abre como playlist (um card por vídeo).
+        if (Regex.IsMatch(u, @"^ytsearch([2-9]|\d{2}):")) return true;
         return u.Contains("list=") || u.Contains("/playlist");
     }
 
@@ -432,8 +434,13 @@ static class DownloadEngine
     public static async Task<bool> Run(RunRequest req, Emitter o, CancellationToken ct)
     {
         // Separa por quebra de linha, espaço ou tab: aceita colar uma lista de qualquer jeito.
+        // Exceção: uma linha de BUSCA ("ytsearch1:nome da música", o Vexa manda assim) fica inteira,
+        // senão "nome da música" viraria três "links".
         var raw = (req.Input ?? "")
-            .Split(new[] { '\r', '\n', ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries)
+            .Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries)
+            .SelectMany(l => Regex.IsMatch(l.Trim(), @"^ytsearch\d{0,2}:", RegexOptions.IgnoreCase)
+                ? new[] { l.Trim() }
+                : l.Split(new[] { ' ', '\t' }, StringSplitOptions.RemoveEmptyEntries))
             .Select(x => x.Trim().Trim('"'))
             .Where(x => x.Length > 0)
             .ToList();

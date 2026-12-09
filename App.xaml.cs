@@ -48,6 +48,16 @@ public partial class App : Application
     {
         // 1. MODO NORMAL (com janela): abre a UserWindow (modo usuário ou dev, o último usado).
         // Sem argumentos = você deu duplo-clique no .exe.
+        // "--vexa" = o Vexa abriu o Klipfy para controlar: abre a janela MINIMIZADA (a ponte do Vexa liga junto).
+        bool peloVexa = e.Args.Length == 1 && e.Args[0].Equals("--vexa", StringComparison.OrdinalIgnoreCase);
+        if (peloVexa)
+        {
+            base.OnStartup(e);
+            Window wv = new UserWindow { WindowState = WindowState.Minimized, ShowActivated = false };
+            MainWindow = wv;
+            wv.Show();
+            return;
+        }
         if (e.Args.Length == 0)
         {
             base.OnStartup(e);

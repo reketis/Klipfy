@@ -101,3 +101,16 @@ e nada do que já existia foi mexido.
   vídeo que já é H.264 só troca de "caixa" (quase não usa o PC). `/api/seekpoint` diz onde o vídeo vai começar de verdade.
 - O progresso volta para o mesmo banco: "continuar assistindo" funciona entre PC, celular e TV.
 - Código de acesso opcional (cookie `kcode`).
+
+## Vexa (controle por voz e chat)
+
+- O Vexa controla o Klipfy **aberto** por um *named pipe* local (`Klipfy.Vexa.v1`, só do seu usuário do Windows, sem rede).
+- `Shell/VexaBridge.cs` recebe uma linha JSON (`{"acao":"baixar","links":"..."}`) e responde outra (`{"ok":true,"mensagem":"..."}`).
+  Tudo passa pelos mesmos caminhos dos botões (`RunAsync`, Biblioteca, player, Hub): o que o Vexa pede aparece na janela.
+- Klipfy ocupado? O pedido do Vexa espera numa fila própria da ponte e começa sozinho quando a tarefa atual termina.
+- `UserWindow.Vexa.cs` e `Modules/Library/PlayerWindow.Vexa.cs` são partes extras (partial) das classes, só com o que a ponte precisa.
+- `Klipfy.exe --vexa` abre a janela minimizada (é assim que o Vexa abre o Klipfy quando ele está fechado).
+- A ponte só existe na SUA edição. A pública (`-p:PublicBuild=true`) não abre o canal.
+- Ações: ping, status, baixar, converter, cancelar, tentar_falhas, motor, sondar, buscar_biblioteca, recentes,
+  continuar_assistindo, pastas_biblioteca, adicionar_pasta, reescanear, tocar, player, abrir_pasta, marcar_assistido,
+  enviar_para_converter, abrir, hub, configurar, historico.

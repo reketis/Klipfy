@@ -232,6 +232,8 @@ internal partial class UserWindow : Window, IShell
         Library.Start();
         // Hub: se estava ligado da última vez, liga de novo (streaming na rede de casa).
         if (Settings.HubEnabled) _ = HubServer.StartAsync();
+        // Vexa: abre o canal para o Vexa mandar comandos (baixar, converter, tocar, Hub...). Só na sua edição.
+        VexaBridge.Start(this);
         await RefreshEngine();
         await AutoUpdate();
         RefreshRetry();
@@ -239,6 +241,7 @@ internal partial class UserWindow : Window, IShell
 
     void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
+        VexaBridge.Stop();
         _cts?.Cancel();
         try { Task.Run(HubServer.StopAsync).Wait(1500); } catch { }
         Library.Stop();
@@ -665,6 +668,7 @@ internal partial class UserWindow : Window, IShell
 
     void Handle(string kind, string text)
     {
+        VexaBridge.Observar(kind, text);   // a ponte do Vexa guarda os arquivos gerados pela tarefa que ele pediu
         switch (kind)
         {
             case "CMD":
