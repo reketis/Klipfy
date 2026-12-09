@@ -11,6 +11,8 @@ android/.kotlin/
 android/.idea/
 android/build/
 android/app/build/
+# build de QUALQUER app da pasta android (app, hub e os próximos)
+android/**/build/
 android/app/release/
 android/local.properties
 android/captures/

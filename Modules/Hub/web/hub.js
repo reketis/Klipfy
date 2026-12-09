@@ -472,6 +472,19 @@ async function tryCode() {
 $("#codego").addEventListener("click", tryCode);
 $("#code").addEventListener("keydown", (e) => { if (e.key === "Enter") tryCode(); });
 
+// ================================================================== "baixe o app" (Android)
+(() => {
+  const android = /android/i.test(navigator.userAgent);
+  const installed = window.matchMedia("(display-mode: standalone)").matches;
+  let dismissed = false;
+  try { dismissed = localStorage.getItem("klipfy-getapp") === "no"; } catch { }
+  if (android && !installed && !dismissed) $("#getapp").classList.remove("hidden");
+  $("#getapp-x").addEventListener("click", () => {
+    $("#getapp").classList.add("hidden");
+    try { localStorage.setItem("klipfy-getapp", "no"); } catch { }
+  });
+})();
+
 // ================================================================== início
 document.addEventListener("visibilitychange", () => { if (!document.hidden && !P.open && Date.now() - S.loadedAt > 20000) load(); });
 (async () => {

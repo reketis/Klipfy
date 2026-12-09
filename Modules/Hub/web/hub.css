@@ -175,3 +175,11 @@ main { padding: 0 0 60px; }
 
 .toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 90; background: var(--panel2);
   border: 1px solid var(--line2); padding: 10px 16px; border-radius: 12px; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+
+/* ---------- aviso "baixe o app" ---------- */
+.getapp { display: flex; align-items: center; gap: 12px; margin: 10px var(--pad) 0; padding: 12px 12px 12px 14px; border-radius: 14px;
+  background: var(--panel); border: 1px solid var(--accent-line); }
+.getapp .ga-text { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 13px; color: var(--muted); }
+.getapp .ga-text b { color: var(--text); font-size: 14px; }
+.getapp .btn { padding: 8px 14px; font-size: 13.5px; }
+.getapp .icon-btn { width: 34px; height: 34px; font-size: 16px; color: var(--muted); }
