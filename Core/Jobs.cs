@@ -259,7 +259,10 @@ static class Jobs
         };
         // ArgumentList adiciona cada argumento separado; o .NET cuida das aspas e espaços.
         // Isso evita bugs com caminhos com espaços e evita "injeção" de comandos via shell.
-        foreach (var a in args) psi.ArgumentList.Add(a);
+        var argList = args.ToList();
+        foreach (var a in argList) psi.ArgumentList.Add(a);
+        // CMD = o comando exato que vai rodar (o terminal do modo dev mostra na aba "Comando").
+        await o.Send("CMD", CommandLine(file, argList));
         // Dá ao processo filho o nosso PATH ampliado (assim o yt-dlp consegue achar o ffmpeg).
         psi.Environment["PATH"] = Tools.BuildPath();
         // O yt-dlp é feito em Python: isso força saída em UTF-8.
@@ -287,6 +290,42 @@ static class Jobs
         await p.WaitForExitAsync();         // espera o processo realmente encerrar
         ct.ThrowIfCancellationRequested();  // se foi cancelado, lança OperationCanceledException (a janela trata isso)
         return p.ExitCode;
+    }
+
+    /// <summary>Monta o comando como você digitaria no terminal (com aspas onde tem espaço).</summary>
+    internal static string CommandLine(string file, IEnumerable<string> args)
+    {
+        static string Q(string a) => a.Length == 0 || a.Any(c => char.IsWhiteSpace(c) || c == '"') ? "\"" + a.Replace("\"", "\\\"") + "\"" : a;
+        return Path.GetFileNameWithoutExtension(file) + " " + string.Join(" ", args.Select(Q));
+    }
+
+    /// <summary>
+    /// RunCapture = roda um programa e devolve TUDO o que ele escreveu (sem mandar linha por linha para a tela).
+    /// Usado para "perguntas" rápidas, como ler as qualidades de um vídeo (yt-dlp -J devolve um JSON).
+    /// </summary>
+    internal static async Task<(int code, string stdout, string stderr)> RunCapture(string file, IEnumerable<string> args, CancellationToken ct)
+    {
+        var psi = new ProcessStartInfo(file)
+        {
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            UseShellExecute = false,
+            CreateNoWindow = true,
+            StandardOutputEncoding = Encoding.UTF8,
+            StandardErrorEncoding = Encoding.UTF8
+        };
+        foreach (var a in args) psi.ArgumentList.Add(a);
+        psi.Environment["PATH"] = Tools.BuildPath();
+        psi.Environment["PYTHONIOENCODING"] = "utf-8";
+        using var p = new Process { StartInfo = psi };
+        try { p.Start(); } catch { return (-1, "", ""); }
+        using var reg = ct.Register(() => { try { p.Kill(true); } catch { } });
+        var outTask = p.StandardOutput.ReadToEndAsync();
+        var errTask = p.StandardError.ReadToEndAsync();
+        await Task.WhenAll(outTask, errTask);
+        await p.WaitForExitAsync();
+        ct.ThrowIfCancellationRequested();
+        return (p.ExitCode, outTask.Result, errTask.Result);
     }
 
     /// <summary>Lê o texto separando por \n e também por \r (ffmpeg/winget atualizam a mesma linha com \r).</summary>

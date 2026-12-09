@@ -46,14 +46,14 @@ public partial class App : Application
     // "e.Args" = os argumentos de linha de comando: Klipfy.exe arg0 arg1 arg2 ...
     protected override async void OnStartup(StartupEventArgs e)
     {
-        // 1. MODO USUÁRIO NORMAL: Deixa o base.OnStartup(e) abrir a MainWindow configurada no App.xaml
-        // Sem argumentos = você deu duplo-clique no .exe. O base.OnStartup lê o StartupUri="MainWindow.xaml"
-        // do App.xaml e abre a janela. Depois sai deste método.
+        // 1. MODO NORMAL (com janela): abre a UserWindow (modo usuário ou dev, o último usado).
+        // Sem argumentos = você deu duplo-clique no .exe.
         if (e.Args.Length == 0)
         {
             base.OnStartup(e);
-            // Abre a interface salva: "user" (padrão) ou "dev".
-            Window w = Settings.UiMode == "dev" ? new MainWindow() : new UserWindow();
+            // Uma janela só: o modo dev agora é ligado DENTRO dela (Ctrl+D), e ela lembra o último modo.
+            // (A MainWindow antiga não é mais aberta; pode ser apagada do projeto.)
+            Window w = new UserWindow();
             MainWindow = w;
             w.Show();
             return;
@@ -107,7 +107,7 @@ public partial class App : Application
     public static void SwitchMode(string mode, Window from)
     {
         Settings.UiMode = mode;
-        Window w = mode == "dev" ? new MainWindow() : new UserWindow();
+        Window w = new UserWindow();
         Current.MainWindow = w;
         w.Show();
         from.Close();

@@ -1,50 +1,147 @@
 <!-- ===================================================================================== -->
-<!-- SettingsPage.xaml  =  PÁGINA "AJUSTES" (preferências gerais do Klipfy)              -->
+<!-- SettingsPage.xaml  =  PÁGINA "AJUSTES" (no modo dev vira "FERRAMENTAS & DIAGNÓSTICO")   -->
 <!-- ===================================================================================== -->
 <UserControl x:Class="Klipfy.SettingsPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Foreground="{StaticResource TextBrush}">
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel>
-            <TextBlock Text="Ajustes" Style="{StaticResource PageTitle}"/>
-            <TextBlock Style="{StaticResource PageSub}" Text="Preferências do Klipfy. Tudo é salvo na hora."/>
+        <StackPanel MaxWidth="1200" Margin="0,0,6,0">
+            <StackPanel Margin="0,0,0,20">
+                <TextBlock x:Name="TxtTitle" Text="Ajustes" Style="{StaticResource PageTitle}"/>
+                <TextBlock x:Name="TxtSub" Style="{StaticResource PageSub}" Text="Preferências do Klipfy. Tudo é salvo na hora."/>
+            </StackPanel>
 
-            <Border Style="{StaticResource Box}">
-                <StackPanel>
-                    <TextBlock Text="Pasta dos downloads" FontSize="16" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="TxtFolder" Text="Downloads" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,4,0,12"/>
-                    <StackPanel Orientation="Horizontal">
-                        <Button Content="Alterar…" Style="{StaticResource Btn}" Click="BtnPickFolder_Click"/>
-                        <Button Content="Voltar para Downloads" Style="{StaticResource GhostBtn}" Click="BtnResetFolder_Click"/>
+            <UniformGrid Columns="2">
+                <!-- ===== Pasta dos downloads ===== -->
+                <Border Style="{StaticResource Box}" Margin="0,0,8,16">
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,16,0,0">
+                            <Button Content="Alterar…" Style="{StaticResource Btn}" Click="BtnPickFolder_Click"/>
+                            <Button Content="Voltar para Downloads" Style="{StaticResource GhostBtn}" Click="BtnResetFolder_Click"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="32" Height="32" CornerRadius="9" Background="{StaticResource Panel2Brush}" BorderBrush="{StaticResource Line2Brush}" BorderThickness="1">
+                                    <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" Foreground="{StaticResource AccentLineBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Pasta dos downloads" Style="{StaticResource CardTitle}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="Onde as mídias baixadas ficam, organizadas em uma subpasta por plataforma." Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,12"/>
+                            <Border Style="{StaticResource Inset}" Padding="12,10">
+                                <DockPanel>
+                                    <Border x:Name="BadgeDefault" DockPanel.Dock="Right" Background="{StaticResource GreenSoftBrush}" CornerRadius="5" Padding="7,1" Margin="8,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="Padrão" FontSize="10.5" Foreground="{StaticResource GreenBrush}"/>
+                                    </Border>
+                                    <TextBlock x:Name="TxtFolder" Text="Downloads" FontFamily="{StaticResource MonoFont}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                </DockPanel>
+                            </Border>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- ===== Plano B contra bloqueio ===== -->
+                <Border Style="{StaticResource Box}" Margin="8,0,0,16">
+                    <StackPanel>
+                        <DockPanel>
+                            <Border DockPanel.Dock="Right" Style="{StaticResource Kbd}" Background="{StaticResource Panel2Brush}" BorderBrush="{StaticResource Line2Brush}" Margin="0">
+                                <TextBlock Text="Cookies" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                            </Border>
+                            <StackPanel Orientation="Horizontal">
+                                <Border Width="32" Height="32" CornerRadius="9" Background="{StaticResource Panel2Brush}" BorderBrush="{StaticResource Line2Brush}" BorderThickness="1">
+                                    <TextBlock Text="&#xEA18;" FontFamily="{StaticResource IconFont}" Foreground="{StaticResource AmberBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <TextBlock Text="Plano B contra bloqueio" Style="{StaticResource CardTitle}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,12" LineHeight="18">
+                            <Run Text="Se o YouTube bloquear por suspeita de robô, o Klipfy tenta de novo usando o login do navegador escolhido."/>
+                            <Run Text="O Firefox funciona melhor;" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                            <Run Text="Chrome, Edge e Brave precisam estar fechados."/>
+                        </TextBlock>
+                        <WrapPanel x:Name="PnlCookies">
+                            <RadioButton Style="{StaticResource Chip}" GroupName="cookies" Tag="" Content="Desligado" Click="Cookie_Click"/>
+                            <RadioButton Style="{StaticResource Chip}" GroupName="cookies" Tag="firefox" Click="Cookie_Click">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Firefox"/>
+                                    <Border Background="{StaticResource AccentSoftBrush}" CornerRadius="4" Padding="5,0" Margin="6,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="IDEAL" FontSize="9" FontWeight="SemiBold" Foreground="{StaticResource AccentTextBrush}"/>
+                                    </Border>
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton Style="{StaticResource Chip}" GroupName="cookies" Tag="chrome" Content="Chrome" Click="Cookie_Click"/>
+                            <RadioButton Style="{StaticResource Chip}" GroupName="cookies" Tag="edge" Content="Edge" Click="Cookie_Click"/>
+                            <RadioButton Style="{StaticResource Chip}" GroupName="cookies" Tag="brave" Content="Brave" Click="Cookie_Click"/>
+                            <RadioButton Style="{StaticResource Chip}" GroupName="cookies" Tag="opera" Content="Opera" Click="Cookie_Click"/>
+                        </WrapPanel>
+                        <Border x:Name="DevCookieTip" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Margin="0,6,0,0" Padding="0,10,0,0" Visibility="Collapsed">
+                            <TextBlock Text="Dica dev: use uma conta Google secundária nesse navegador para não arriscar a conta principal." FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="{StaticResource YellowBrush}" TextWrapping="Wrap"/>
+                        </Border>
                     </StackPanel>
-                </StackPanel>
-            </Border>
+                </Border>
+            </UniformGrid>
 
+            <!-- ===== Motor ===== -->
             <Border Style="{StaticResource Box}">
                 <StackPanel>
-                    <TextBlock Text="Plano B contra bloqueio" FontSize="16" FontWeight="SemiBold"/>
-                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,4,0,12"
-                               Text="Se o YouTube bloquear por suspeita de robô, o Klipfy tenta de novo usando o login do navegador escolhido. Firefox funciona melhor; Chrome, Edge e Brave precisam estar fechados."/>
-                    <WrapPanel x:Name="PnlCookies">
-                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="" Content="Desligado" Click="Cookie_Click"/>
-                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="firefox" Content="Firefox" Click="Cookie_Click"/>
-                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="chrome" Content="Chrome" Click="Cookie_Click"/>
-                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="edge" Content="Edge" Click="Cookie_Click"/>
-                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="brave" Content="Brave" Click="Cookie_Click"/>
-                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="opera" Content="Opera" Click="Cookie_Click"/>
-                    </WrapPanel>
-                </StackPanel>
-            </Border>
+                    <DockPanel Margin="0,0,0,16">
+                        <Border x:Name="EngineBadge" DockPanel.Dock="Right" Background="{StaticResource GreenSoftBrush}" CornerRadius="8" Padding="10,4" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtEngineBadge" Text="Motor pronto ✓" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource GreenBrush}"/>
+                        </Border>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource IconFont}" Foreground="{StaticResource GreenStrongBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock Text="Motor de download e conversão" Style="{StaticResource CardTitle}"/>
+                            </StackPanel>
+                            <TextBlock x:Name="TxtEngine" Text="…" Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
 
-            <Border Style="{StaticResource Box}">
-                <StackPanel>
-                    <TextBlock Text="Motor de download" FontSize="16" FontWeight="SemiBold"/>
-                    <TextBlock x:Name="TxtEngine" Text="…" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,12"/>
-                    <StackPanel Orientation="Horizontal">
+                    <!-- Modo usuário: dois botões -->
+                    <StackPanel x:Name="UserEngine" Orientation="Horizontal">
                         <Button x:Name="BtnUpdate" Content="Atualizar agora" Style="{StaticResource GreenBtn}" Click="BtnUpdate_Click"/>
                         <Button x:Name="BtnInstall" Content="Instalar o que falta" Style="{StaticResource GhostBtn}" Click="BtnInstall_Click"/>
                     </StackPanel>
+
+                    <!-- Modo dev: três cards (atualizar / instalar / desinstalar) -->
+                    <UniformGrid x:Name="DevEngine" Columns="3" Visibility="Collapsed">
+                        <Border Style="{StaticResource Inset}" Padding="16" Margin="0,0,8,0">
+                            <DockPanel>
+                                <Button x:Name="BtnUpdate2" DockPanel.Dock="Bottom" Content="Atualizar yt-dlp" Style="{StaticResource GreenBtn}" Margin="0,14,0,0" Click="BtnUpdate_Click"/>
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock x:Name="TxtYtVersion" DockPanel.Dock="Right" Text="" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{StaticResource GreenBrush}"/>
+                                        <TextBlock Text="Atualizar motor" FontWeight="SemiBold"/>
+                                    </DockPanel>
+                                    <TextBlock Text="Atualiza o yt-dlp. Faça isso se algum site parar de funcionar." Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource Inset}" Padding="16" Margin="4,0">
+                            <DockPanel>
+                                <Button x:Name="BtnInstall2" DockPanel.Dock="Bottom" Content="Instalar" Style="{StaticResource Btn}" Margin="0,14,0,0" Click="BtnInstall_Click"/>
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="via winget" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                        <TextBlock Text="Instalar dependências" FontWeight="SemiBold"/>
+                                    </DockPanel>
+                                    <TextBlock Text="Instala yt-dlp, FFmpeg e Deno automaticamente se estiverem faltando." Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <Border Style="{StaticResource Inset}" Padding="16" Margin="8,0,0,0" BorderBrush="#59DC2626">
+                            <DockPanel>
+                                <Button x:Name="BtnUninstall" DockPanel.Dock="Bottom" Content="Desinstalar tudo" Style="{StaticResource RedBtn}" Margin="0,14,0,0" Click="BtnUninstall_Click"/>
+                                <StackPanel>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="zona de risco" FontFamily="{StaticResource MonoFont}" FontSize="10.5" Foreground="{StaticResource RedBrush}"/>
+                                        <TextBlock Text="Desinstalar" FontWeight="SemiBold" Foreground="#FCA5A5"/>
+                                    </DockPanel>
+                                    <TextBlock Text="Remove o yt-dlp e o FFmpeg instalados pelo winget." Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </UniformGrid>
                 </StackPanel>
             </Border>
         </StackPanel>

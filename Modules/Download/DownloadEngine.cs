@@ -96,13 +96,97 @@ static class DownloadEngine
     //   -f = seletor de formato. bv* = best video, ba = best audio, "+" junta, "/" = alternativa.
     //   -x = extrair só o áudio.
     // ------------------------------------------------------------------
-    static string[] FormatArgs(string? format) => format switch
+    //
+    // Formatos aceitos (veja Core/Models.cs):
+    //   "v:ALTURA:FPS:CONTAINER"  vídeo. ALTURA/FPS = limite máximo (0 = sem limite). CONTAINER = mp4 ou mkv.
+    //   "a:FORMATO:KBPS"          só áudio. FORMATO = mp3, m4a, opus, wav, flac. KBPS = 0 -> melhor/original.
+    //   "best", "1080", "mp3", "m4a", "mp4"  -> nomes antigos (o Vexa ainda manda esses).
+    // ------------------------------------------------------------------
+    static string[] FormatArgs(string? format)
     {
-        "1080" => new[] { "-f", "bv*[height<=1080]+ba[ext=m4a]/bv*[height<=1080]+ba/best", "--merge-output-format", "mp4" },
-        "mp3"  => new[] { "-x", "--audio-format", "mp3", "--audio-quality", "0" },
-        "m4a"  => new[] { "-x", "--audio-format", "m4a" },
-        _      => new[] { "-f", "bv*+ba[ext=m4a]/bv*+ba/best", "--merge-output-format", "mp4" },
-    };
+        // Nomes antigos viram o formato novo equivalente.
+        format = format switch
+        {
+            "1080" => "v:1080:0:mp4",
+            "mp3" => "a:mp3:0",
+            "m4a" => "a:m4a:0",
+            null or "" or "best" or "mp4" => "v:0:0:mp4",
+            _ => format
+        };
+        var p = format.Split(':');
+
+        if (p[0] == "a")
+        {
+            var fmt = p.Length > 1 && p[1] is "mp3" or "m4a" or "opus" or "wav" or "flac" ? p[1] : "mp3";
+            int kbps = p.Length > 2 && int.TryParse(p[2], out var k) ? k : 0;
+            // M4A "original": prefere o áudio que JÁ é m4a (AAC) -> só copia, não perde qualidade.
+            var sel = fmt == "m4a" ? "ba[ext=m4a]/ba/b" : fmt == "opus" ? "ba[acodec=opus]/ba/b" : "ba/b";
+            // --audio-quality: "320K" = taxa fixa; "0" = a melhor do codificador (VBR).
+            var q = kbps > 0 && fmt is "mp3" or "m4a" or "opus" ? kbps + "K" : "0";
+            return new[] { "-f", sel, "-x", "--audio-format", fmt, "--audio-quality", q };
+        }
+
+        // Vídeo: "bv*[height<=1080][fps<=30]" = o melhor vídeo que respeita os limites.
+        int h = p.Length > 1 && int.TryParse(p[1], out var hh) ? hh : 0;
+        int f = p.Length > 2 && int.TryParse(p[2], out var ff) ? ff : 0;
+        var container = p.Length > 3 && p[3] == "mkv" ? "mkv" : "mp4";
+        var filt = (h > 0 ? $"[height<={h}]" : "") + (f > 0 ? $"[fps<={f}]" : "");
+        var hOnly = h > 0 ? $"[height<={h}]" : "";
+        // Ordem de preferência (o "/" é "senão"): vídeo+áudio m4a -> vídeo+qualquer áudio ->
+        // arquivo único com o limite -> qualquer coisa (para o download nunca falhar por causa do filtro).
+        var selector = $"bv*{filt}+ba[ext=m4a]/bv*{filt}+ba/b{hOnly}/bv*+ba/b";
+        return new[] { "-f", selector, "--merge-output-format", container };
+    }
+
+    /// <summary>Separa as flags extras do modo dev respeitando aspas: --sub-langs "pt,en" vira 2 itens.</summary>
+    static List<string> SplitFlags(string? extra)
+    {
+        var list = new List<string>();
+        if (string.IsNullOrWhiteSpace(extra)) return list;
+        var cur = new StringBuilder();
+        bool quoted = false;
+        foreach (var c in extra)
+        {
+            if (c == '"') { quoted = !quoted; continue; }
+            if (char.IsWhiteSpace(c) && !quoted) { if (cur.Length > 0) { list.Add(cur.ToString()); cur.Clear(); } continue; }
+            cur.Append(c);
+        }
+        if (cur.Length > 0) list.Add(cur.ToString());
+        return list;
+    }
+
+    // ------------------------------------------------------------------
+    // BuildArgs = TODOS os argumentos de um download, num lugar só.
+    // Usado pelo DownloadOne (de verdade) e pela prévia do comando no modo dev (PreviewCommand).
+    // ------------------------------------------------------------------
+    static List<string> BuildArgs(string link, string? format, string dest, string namePrefix, string cookieBrowser, string? extra)
+    {
+        // "%" no prefixo seria lido como campo do yt-dlp; o prefixo só tem números, mas por garantia:
+        var template = Path.Combine(dest, namePrefix.Replace("%", "%%") + "%(title)s [%(id)s].%(ext)s");
+
+        // --no-playlist: cada item da fila é UM vídeo (playlists já foram abertas em ExpandLinks).
+        // --encoding utf-8: força o yt-dlp a escrever as mensagens em UTF-8. Sem isso, títulos com
+        // acento ou símbolo ("Música", "＞") chegavam embaralhados e o caminho do arquivo não batia.
+        var a = new List<string> { "--newline", "--windows-filenames", "--no-overwrites", "--no-playlist", "--encoding", "utf-8" };
+        a.AddRange(PoliteArgs());
+        // --embed-metadata: grava DENTRO do arquivo o título, a data e o LINK de origem (no campo "comment").
+        a.Add("--embed-metadata");
+        a.AddRange(FormatArgs(format));
+        // Plano B: usa o login do navegador (cookies). Só é usado na repescagem de vídeos bloqueados.
+        if (cookieBrowser != "") a.AddRange(new[] { "--cookies-from-browser", cookieBrowser });
+        // Flags extras do modo dev entram por último, antes do nome do arquivo (assim podem sobrescrever as nossas).
+        a.AddRange(SplitFlags(extra));
+        a.AddRange(new[] { "-o", template, "--", link });
+        return a;
+    }
+
+    /// <summary>Prévia do comando (modo dev): o que seria executado para o PRIMEIRO link.</summary>
+    public static string PreviewCommand(string link, string? format, string destFolder, string? extra)
+    {
+        var url = NormalizeUrl(link) ?? "[LINK]";
+        var folder = Path.Combine(destFolder, Platform(url));
+        return Jobs.CommandLine("yt-dlp", BuildArgs(url, format, folder, "", "", extra));
+    }
 
     // ------------------------------------------------------------------
     // Classify = olha o código de saída e os erros e decide o que aconteceu.
@@ -136,25 +220,10 @@ static class DownloadEngine
     // ------------------------------------------------------------------
     static async Task<(DlStatus status, string? file)> DownloadOne(string yt, string link, string? format, string dest,
                                             string namePrefix, Emitter o, CancellationToken ct,
-                                            string cookieBrowser = "")
+                                            string cookieBrowser = "", string? extra = null)
     {
-        // "%" no prefixo seria lido como campo do yt-dlp; o prefixo só tem números, mas por garantia:
-        var template = Path.Combine(dest, namePrefix.Replace("%", "%%") + "%(title)s [%(id)s].%(ext)s");
+        var a = BuildArgs(link, format, dest, namePrefix, cookieBrowser, extra);
 
-        // --no-playlist: cada item da fila é UM vídeo (playlists já foram abertas em ExpandLinks).
-        // --encoding utf-8: força o yt-dlp a escrever as mensagens em UTF-8. Sem isso, títulos com
-        // acento ou símbolo ("Música", "＞") chegavam embaralhados e o caminho do arquivo não batia.
-        var a = new List<string> { "--newline", "--windows-filenames", "--no-overwrites", "--no-playlist", "--encoding", "utf-8" };
-        a.AddRange(PoliteArgs());
-        // --embed-metadata: grava DENTRO do arquivo o título, a data e o LINK de origem (no campo "comment").
-        // Assim, mesmo que o arquivo seja renomeado e perca o [ID] do nome, a futura biblioteca
-        // consegue descobrir de onde ele veio lendo os metadados.
-        a.Add("--embed-metadata");
-        a.AddRange(FormatArgs(format));
-        // Plano B: usa o login do navegador (cookies). Para o YouTube você vira "uma pessoa logada",
-        // e não um programa anônimo. Só é usado na repescagem de vídeos bloqueados (veja Web).
-        if (cookieBrowser != "") a.AddRange(new[] { "--cookies-from-browser", cookieBrowser });
-        a.AddRange(new[] { "-o", template, "--", link });
 
         var errors = new StringBuilder();
         bool skipped = false;
@@ -241,7 +310,7 @@ static class DownloadEngine
     }
 
     // Formatos que geram VÍDEO (os outros, mp3/m4a, são só áudio).
-    static bool IsVideoFormat(string? format) => format is not ("mp3" or "m4a");
+    static bool IsVideoFormat(string? format) => !(format is "mp3" or "m4a" || (format ?? "").StartsWith("a:"));
 
     // ------------------------------------------------------------------
     // ConvertToUniversal = reconverte um vídeo para H.264 + AAC (abre em qualquer aparelho/editor).
@@ -411,14 +480,15 @@ static class DownloadEngine
             Directory.CreateDirectory(folder);
             await o.Send("ITEM", $"{q.Number}|{total}|{q.Url}");
 
-            var (st, file) = await DownloadOne(yt, q.Url, req.Format, folder, Prefix(q), o, ct, cookieBrowser);
+            var (st, file) = await DownloadOne(yt, q.Url, req.Format, folder, Prefix(q), o, ct, cookieBrowser, req.Extra);
             // Plano B para achar o arquivo: se o caminho lido do yt-dlp não existe no disco
             // (título com caracteres estranhos), procura pelo [ID] no nome, que é sempre simples.
             if (st == DlStatus.Ok && (file == null || !File.Exists(file)))
                 file = FindById(folder, file);
             if (st == DlStatus.Ok && file != null && File.Exists(file))
             {
-                if (plat == "TikTok" && IsVideoFormat(req.Format))
+                // (MKV é escolha de quem quer o original: não reconverte.)
+                if (plat == "TikTok" && IsVideoFormat(req.Format) && !(req.Format ?? "").EndsWith(":mkv"))
                     file = await ConvertToUniversal(ffmpeg, file, o, ct);
                 await o.Send("FILE", file);
             }
@@ -540,7 +610,7 @@ static class DownloadEngine
     // NormalizeUrl = só deixa passar endereços http/https.
     // Se a pessoa colou "youtube.com/..." sem o https://, completa. Devolve null se não for um link válido.
     // ------------------------------------------------------------------
-    static string? NormalizeUrl(string text)
+    public static string? NormalizeUrl(string text)
     {
         text = text.Trim();
         // Busca por título (o Vex manda "ytsearch1:nome da música"): é válida, o yt-dlp entende.
@@ -550,5 +620,124 @@ static class DownloadEngine
         if (!Uri.TryCreate(text, UriKind.Absolute, out var uri)) return null;
         if (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps) return null;
         return text;
+    }
+
+    // ==================================================================
+    // PROBE = "LER O VÍDEO ANTES DE BAIXAR"
+    // ==================================================================
+    // Pergunta ao yt-dlp (yt-dlp -J) tudo sobre UM link: título, canal, duração, miniatura e a
+    // lista de formatos. A tela usa isso para mostrar só as qualidades que EXISTEM de verdade
+    // (4K, 1440p, 1080p 60fps...) com o tamanho aproximado de cada uma.
+    // Não baixa nada. Só é usado com UM link (com 40 links seriam 40 consultas extras ao YouTube).
+    // ==================================================================
+
+    /// <summary>Uma qualidade de vídeo disponível. Fps = 60 para "60fps", 30 para o resto.</summary>
+    public record VideoQuality(int Height, int Fps, string Label, long? ApproxBytes);
+
+    /// <summary>O que o Klipfy descobriu sobre um link.</summary>
+    public record MediaProbe(string Title, string? Uploader, double? Duration, string? Thumbnail,
+                             List<VideoQuality> Video, string? AudioDesc, long? AudioBytes);
+
+    public static async Task<MediaProbe?> ProbeAsync(string url, CancellationToken ct)
+    {
+        var yt = Tools.Find("yt-dlp");
+        var safe = NormalizeUrl(url);
+        if (yt == null || safe == null) return null;
+
+        var args = new List<string> { "-J", "--no-playlist", "--skip-download", "--no-warnings", "--encoding", "utf-8", "--sleep-requests", "1" };
+        args.AddRange(JsRuntimeArgs());
+        args.AddRange(new[] { "--", safe });
+        LogFile.Write("STEP", "Lendo as qualidades de: " + safe);
+
+        var (code, stdout, stderr) = await Jobs.RunCapture(yt, args, ct);
+        if (code != 0 || string.IsNullOrWhiteSpace(stdout))
+        {
+            LogFile.Write("ERR", "Não consegui ler as qualidades: " + stderr.Trim());
+            return null;
+        }
+
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(stdout);
+            var root = doc.RootElement;
+            string Str(System.Text.Json.JsonElement e, string name) =>
+                e.TryGetProperty(name, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.String ? v.GetString() ?? "" : "";
+            double? Num(System.Text.Json.JsonElement e, string name) =>
+                e.TryGetProperty(name, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.Number ? v.GetDouble() : null;
+            long? Size(System.Text.Json.JsonElement e) => (long?)(Num(e, "filesize") ?? Num(e, "filesize_approx"));
+
+            // Melhor áudio separado (para somar no tamanho dos vídeos e descrever a fonte do áudio).
+            double bestAbr = 0; long? audioBytes = null; string? audioDesc = null;
+            // Qualidades de vídeo agrupadas por (altura, fps). Guarda o MAIOR tamanho de cada grupo.
+            var groups = new Dictionary<(int h, int fps), long?>();
+
+            if (root.TryGetProperty("formats", out var formats) && formats.ValueKind == System.Text.Json.JsonValueKind.Array)
+            {
+                foreach (var f in formats.EnumerateArray())
+                {
+                    var vcodec = Str(f, "vcodec");
+                    var acodec = Str(f, "acodec");
+                    if (Str(f, "ext") == "mhtml") continue;   // "storyboards" (miniaturas), não é vídeo
+
+                    if ((vcodec == "none" || vcodec == "") && acodec != "none" && acodec != "")
+                    {
+                        var abr = Num(f, "abr") ?? Num(f, "tbr") ?? 0;
+                        if (abr >= bestAbr)
+                        {
+                            bestAbr = abr;
+                            audioBytes = Size(f);
+                            var codec = acodec.Split('.')[0].Replace("mp4a", "AAC").Replace("opus", "Opus");
+                            var asr = Num(f, "asr");
+                            audioDesc = $"{codec} • {abr:0} kbps" + (asr is > 0 ? $" • {asr / 1000:0.#} kHz" : "");
+                        }
+                        continue;
+                    }
+
+                    var h = (int)(Num(f, "height") ?? 0);
+                    if (h < 144 || vcodec == "none") continue;
+                    var fps = (Num(f, "fps") ?? 30) >= 48 ? 60 : 30;
+                    var key = (h, fps);
+                    var size = Size(f);
+                    if (!groups.TryGetValue(key, out var cur) || (size ?? 0) > (cur ?? 0)) groups[key] = size;
+                }
+            }
+
+            static string Label(int h) => h switch
+            {
+                >= 4320 => "8K",
+                >= 2160 => "4K",
+                >= 1440 => "2K • 1440p",
+                _ => $"{h}p"
+            };
+
+            var video = groups
+                .OrderByDescending(g => g.Key.h).ThenByDescending(g => g.Key.fps)
+                .Select(g => new VideoQuality(g.Key.h, g.Key.fps,
+                    Label(g.Key.h) + (g.Key.fps == 60 ? " • 60fps" : ""),
+                    g.Value.HasValue ? g.Value + (audioBytes ?? 0) : null))
+                .ToList();
+
+            var title = Str(root, "title");
+            var uploader = Str(root, "uploader");
+            // Miniatura: prefere uma .jpg (o WPF nem sempre abre .webp, o formato padrão do YouTube).
+            var thumb = Str(root, "thumbnail");
+            if (root.TryGetProperty("thumbnails", out var thumbs) && thumbs.ValueKind == System.Text.Json.JsonValueKind.Array)
+            {
+                string? jpg = null;
+                foreach (var t in thumbs.EnumerateArray())
+                {
+                    var u = Str(t, "url");
+                    if (u.Contains(".jpg", StringComparison.OrdinalIgnoreCase)) jpg = u;   // a lista vem da menor para a maior
+                }
+                if (jpg != null) thumb = jpg;
+            }
+            return new MediaProbe(title == "" ? safe : title, uploader == "" ? null : uploader,
+                                  Num(root, "duration"), thumb == "" ? null : thumb, video, audioDesc, audioBytes);
+        }
+        catch (Exception ex)
+        {
+            LogFile.Write("ERR", "Resposta estranha do yt-dlp ao ler qualidades: " + ex.Message);
+            return null;
+        }
     }
 }

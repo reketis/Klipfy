@@ -25,8 +25,8 @@ KlipfyVexa/
 │  ├─ ToolRegistry.cs         A lista de ferramentas do menu lateral
 │  └─ SettingsPage.xaml       Página "Ajustes"
 │
-├─ UserWindow.xaml            Modo usuário: menu lateral + página + painel de atividade
-├─ MainWindow.xaml            Modo dev: interface completa com log cru
+├─ UserWindow.xaml            A janela: menu lateral + página + fila à direita + terminal do modo dev (Ctrl+D)
+├─ MainWindow.xaml            (antiga, não é mais aberta: pode apagar com git rm)
 └─ App.xaml(.cs)              Início: abre o modo salvo, ou roda sem janela (modo Vexa)
 ```
 
@@ -45,7 +45,7 @@ Jobs.Execute  ──► "web" ──► DownloadEngine.Run
    │  o motor fala pelo Emitter: QUEUE, ITEM, RESULT, PROG, LOG, ERR...
    ▼
 UserWindow.Handle  ──► atualiza a lista, a barra e o resumo
-(no modo dev, MainWindow.Handle mostra tudo como log; no modo Vexa, vira texto no console)
+(no modo dev, o terminal embaixo mostra tudo como log; no modo Vexa, vira texto no console)
 ```
 
 ## Como adicionar uma ferramenta nova (ex.: Transcrever)
