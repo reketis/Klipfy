@@ -2,6 +2,7 @@ package com.vexa.klipfy
 
 import android.app.Application
 import com.vexa.klipfy.core.Engine
+import com.vexa.klipfy.core.MediaLibrary
 import com.vexa.klipfy.core.Prefs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,6 +20,7 @@ class KlipfyApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         Prefs.init(this)
+        MediaLibrary.init(this)
         scope.launch { Engine.start(this@KlipfyApplication) }
     }
 }

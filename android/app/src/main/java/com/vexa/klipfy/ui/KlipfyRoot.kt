@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalDrawerSheet
@@ -58,6 +59,9 @@ import com.vexa.klipfy.MainActivity
 import com.vexa.klipfy.core.JobQueue
 import com.vexa.klipfy.ui.convert.ConvertScreen
 import com.vexa.klipfy.ui.download.DownloadScreen
+import com.vexa.klipfy.ui.library.LibraryScreen
+import com.vexa.klipfy.ui.library.LibraryUi
+import com.vexa.klipfy.ui.library.LocalPlayer
 import com.vexa.klipfy.ui.queue.QueueScreen
 import com.vexa.klipfy.ui.settings.SettingsScreen
 import com.vexa.klipfy.ui.theme.*
@@ -72,6 +76,7 @@ private data class Tab(val label: String, val sub: String, val icon: ImageVector
 private val tabs = listOf(
     Tab("Baixar", "Vídeos e áudios por link", Icons.Rounded.Download),
     Tab("Fila", "Progresso dos downloads", Icons.Rounded.Layers),
+    Tab("Biblioteca", "Seus vídeos e músicas", Icons.Rounded.VideoLibrary),
     Tab("Converter", "Arquivos do celular", Icons.Rounded.SwapHoriz),
     Tab("Ajustes", "Pasta, motor e histórico", Icons.Rounded.Settings),
 )
@@ -96,6 +101,13 @@ fun KlipfyRoot() {
     fun go(i: Int) {
         tab = i
         scope.launch { drawer.close() }
+    }
+
+    // Vídeo da Biblioteca aberto: o player ocupa a tela inteira (sem menu nem barra de cima).
+    val playing = LibraryUi.playing
+    if (playing != null) {
+        LocalPlayer(playing, LibraryUi.fromStart) { LibraryUi.playing = null }
+        return
     }
 
     ModalNavigationDrawer(
@@ -170,7 +182,8 @@ fun KlipfyRoot() {
                     when (t) {
                         0 -> DownloadScreen(snackbar = snackbar, onOpenQueue = { tab = 1 })
                         1 -> QueueScreen()
-                        2 -> ConvertScreen(snackbar = snackbar, onOpenQueue = { tab = 1 })
+                        2 -> LibraryScreen(snackbar = snackbar, onOpenConvert = { tab = 3 })
+                        3 -> ConvertScreen(snackbar = snackbar, onOpenQueue = { tab = 1 })
                         else -> SettingsScreen(snackbar = snackbar)
                     }
                 }
