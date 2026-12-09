@@ -214,10 +214,15 @@ static class Library
     }
 
     /// <summary>"child" está dentro de "parent"? (caminhos sem a letra do disco; "" = disco inteiro)</summary>
-    static bool IsInside(string child, string parent) =>
-        parent == "" ||
-        child.Equals(parent, StringComparison.OrdinalIgnoreCase) ||
-        child.StartsWith(parent.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase);
+    static bool IsInside(string child, string parent)
+    {
+        // Compara com "\" sempre (o caminho pode vir com / ou \).
+        child = child.Replace('/', '\\');
+        parent = parent.Replace('/', '\\').TrimEnd('\\');
+        return parent == "" ||
+               child.Equals(parent, StringComparison.OrdinalIgnoreCase) ||
+               child.StartsWith(parent + "\\", StringComparison.OrdinalIgnoreCase);
+    }
 
     // ================================================================== varredura
     public static Task RescanAll() => Task.Run(() => ScanAsync(null));

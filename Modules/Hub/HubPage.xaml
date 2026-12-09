@@ -1,0 +1,91 @@
+<!-- ===================================================================================== -->
+<!-- HubPage.xaml  =  PÁGINA "HUB" (liga o streaming da Biblioteca na rede de casa)            -->
+<!-- ===================================================================================== -->
+<UserControl x:Class="Klipfy.HubPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{StaticResource TextBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="0,0,6,0" MaxWidth="900" HorizontalAlignment="Left">
+            <StackPanel Margin="0,0,0,20">
+                <TextBlock Text="Hub" Style="{StaticResource PageTitle}"/>
+                <TextBlock Style="{StaticResource PageSub}" Text="Assista à sua Biblioteca na TV, no celular ou em outro PC, pela rede de casa. Nada vai para a internet."/>
+            </StackPanel>
+
+            <!-- ========== Ligado / desligado ========== -->
+            <Border Style="{StaticResource Box}">
+                <DockPanel>
+                    <Button x:Name="BtnToggle" DockPanel.Dock="Right" Style="{StaticResource GreenBtn}" Padding="22,12" VerticalAlignment="Center" Click="BtnToggle_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="ToggleIcon" Text="&#xE7E8;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="ToggleText" Text="Ligar o Hub" Margin="9,0,0,0" FontWeight="SemiBold" FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                    <Border x:Name="StateIcon" DockPanel.Dock="Left" Width="52" Height="52" CornerRadius="14" Background="{StaticResource Panel2Brush}"
+                            BorderBrush="{StaticResource Line2Brush}" BorderThickness="1" Margin="0,0,16,0">
+                        <TextBlock x:Name="StateGlyph" Text="&#xE7F4;" FontFamily="{StaticResource IconFont}" FontSize="22" Foreground="{StaticResource FaintBrush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="Dot" Width="9" Height="9" Fill="{StaticResource FaintBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="TxtState" Text="Desligado" Style="{StaticResource CardTitle}" FontSize="16"/>
+                        </StackPanel>
+                        <TextBlock x:Name="TxtStateSub" Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,0"
+                                   Text="Ligue para os aparelhos da sua casa poderem assistir. Ele liga sozinho das próximas vezes."/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- ========== Endereço ========== -->
+            <Border x:Name="BoxAddress" Style="{StaticResource Box}" Visibility="Collapsed">
+                <StackPanel>
+                    <TextBlock Text="ABRA NO NAVEGADOR DO CELULAR OU DA TV" Style="{StaticResource Section}"/>
+                    <TextBlock Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,12"
+                               Text="O aparelho precisa estar no MESMO Wi-Fi deste PC. Digite o endereço exatamente assim, com o :porta no final."/>
+                    <StackPanel x:Name="PnlAddresses"/>
+                    <Border Style="{StaticResource Inset}" Margin="0,10,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Vire um app na tela inicial" FontWeight="SemiBold" FontSize="13"/>
+                            <TextBlock Style="{StaticResource Hint}" Margin="0,4,0,0"
+                                       Text="Android (Chrome): menu ⋮ → Adicionar à tela inicial.   iPhone (Safari): botão Compartilhar → Adicionar à Tela de Início.   TV: abra o navegador da TV e salve nos favoritos."/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- ========== Código de acesso ========== -->
+            <Border Style="{StaticResource Box}">
+                <StackPanel>
+                    <DockPanel>
+                        <TextBlock x:Name="TxtCode" DockPanel.Dock="Right" FontFamily="{StaticResource MonoFont}" FontSize="22" FontWeight="Bold"
+                                   Foreground="{StaticResource AccentTextBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Text="CÓDIGO DE ACESSO" Style="{StaticResource Section}" VerticalAlignment="Center" Margin="0"/>
+                    </DockPanel>
+                    <TextBlock Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" Margin="0,8,0,12"
+                               Text="Com código, cada aparelho pede o código uma vez (depois lembra). Bom se outras pessoas usam o seu Wi-Fi."/>
+                    <WrapPanel x:Name="PnlCode">
+                        <RadioButton Style="{StaticResource Chip}" GroupName="hubcode" Tag="off" Content="Sem código" Checked="Code_Changed"/>
+                        <RadioButton Style="{StaticResource Chip}" GroupName="hubcode" Tag="on" Content="Pedir código" Checked="Code_Changed"/>
+                    </WrapPanel>
+                    <Button x:Name="BtnNewCode" Style="{StaticResource LinkBtn}" Content="Gerar outro código" HorizontalAlignment="Left" Margin="2,6,0,0" Click="BtnNewCode_Click"/>
+                </StackPanel>
+            </Border>
+
+            <!-- ========== Se não abrir ========== -->
+            <Border Style="{StaticResource Box}">
+                <StackPanel>
+                    <TextBlock Text="NÃO ABRIU NO CELULAR?" Style="{StaticResource Section}"/>
+                    <TextBlock Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" LineHeight="20"
+                               Text="1. Na primeira vez, o Windows pergunta se o Klipfy pode usar a rede: marque 'Redes privadas' e clique em Permitir.&#x0a;2. O Wi-Fi do PC precisa estar como rede 'Privada' (Configurações → Rede e Internet → propriedades da rede).&#x0a;3. Celular e PC no mesmo roteador (Wi-Fi de visitante às vezes bloqueia).&#x0a;4. Vídeos MKV, AVI e HEVC são convertidos na hora pelo PC: podem demorar uns segundos para começar."/>
+                    <Button Style="{StaticResource SmallBtn}" HorizontalAlignment="Left" Margin="0,12,0,0" Click="BtnFirewall_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xEA18;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center"/>
+                            <TextBlock Text="Abrir o Firewall do Windows" Margin="7,0,0,0"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

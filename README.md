@@ -20,6 +20,7 @@ Não precisa instalar: é só abrir.
 - **Organizado**: cada plataforma ganha a sua pasta (`YouTube`, `TikTok`, `Instagram`…).
 - **Vídeos do TikTok que abrem em qualquer lugar**: convertidos para H.264 automaticamente.
 - **Biblioteca com player**: tudo o que você baixou + os vídeos e músicas das suas pastas, com miniaturas, busca e "continuar assistindo". Lembra de HD externo desconectado.
+- **Hub**: assista à sua Biblioteca na TV e no celular, pela rede de casa (é só abrir o endereço no navegador). Organizado como a Netflix, com "continuar assistindo" e próximo episódio.
 - **Converter arquivos do PC**: MP4 universal, comprimir vídeo, extrair MP3/M4A. É só arrastar.
 - **Não baixa duas vezes**: o Klipfy lembra o que já baixou.
 - **Anti-bloqueio**: pausas automáticas e nova tentativa sozinha se o YouTube bloquear.

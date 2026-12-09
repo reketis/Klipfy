@@ -19,15 +19,20 @@ KlipfyVexa/
 │  ├─ Convert/
 │  │  ├─ ConvertEngine.cs     Converter / comprimir / extrair áudio (ffmpeg)
 │  │  └─ ConvertPage.xaml     Página "Converter" do modo usuário
-│  └─ Library/                ← a Biblioteca (a base do futuro Hub)
-│     ├─ Library.cs           O cérebro: varredura, movidos/apagados, discos, vigias de pasta, miniaturas
-│     ├─ LibraryDb.cs         Banco SQLite (%LOCALAPPDATA%\Klipfy\biblioteca.db)
-│     ├─ LibraryModels.cs     As fichas: MediaItem, VolumeRow, FolderRow
-│     ├─ MediaIdentity.cs     O "RG" de cada arquivo (ID do Klipfy ou impressão digital)
-│     ├─ Volumes.cs           Discos conectados, pelo número de série
-│     ├─ FileProbe.cs         ffprobe (duração/resolução/link gravado) e miniaturas (ffmpeg)
-│     ├─ LibraryPage.xaml     Página "Biblioteca" (grade virtualizada)
-│     └─ PlayerWindow.xaml    Player com VLC (LibVLCSharp)
+│  ├─ Library/                ← a Biblioteca
+│  │  ├─ Library.cs           O cérebro: varredura, movidos/apagados, discos, vigias de pasta, miniaturas
+│  │  ├─ LibraryDb.cs         Banco SQLite (%LOCALAPPDATA%\Klipfy\biblioteca.db)
+│  │  ├─ LibraryModels.cs     As fichas: MediaItem, VolumeRow, FolderRow
+│  │  ├─ MediaIdentity.cs     O "RG" de cada arquivo (ID do Klipfy ou impressão digital)
+│  │  ├─ Volumes.cs           Discos conectados, pelo número de série
+│  │  ├─ FileProbe.cs         ffprobe (duração/resolução/link gravado) e miniaturas (ffmpeg)
+│  │  ├─ LibraryPage.xaml     Página "Biblioteca" (grade virtualizada)
+│  │  ├─ LibraryTree.cs       A árvore de pastas (coleções e "temporadas"), usada pela página e pelo Hub
+│  │  └─ PlayerWindow.xaml    Player com VLC (LibVLCSharp)
+│  └─ Hub/                    ← streaming na rede de casa
+│     ├─ HubServer.cs         Servidor (Kestrel): API da biblioteca, streaming, conversão ao vivo
+│     ├─ HubPage.xaml         Página "Hub": liga/desliga, endereço, código de acesso
+│     └─ web/                 O app do Hub (HTML/CSS/JS), embutido no Klipfy.exe
 │
 ├─ Shell/                     ← a "casca" do modo usuário
 │  ├─ IShell.cs               Contrato entre a janela e as páginas
@@ -86,3 +91,13 @@ e nada do que já existia foi mexido.
 - **Disco desconectado** = as fichas ficam (offline). Quando ele volta, a pasta é relida.
 - O Baixar avisa a Biblioteca a cada arquivo pronto (`Library.RegisterDownload`).
 - O **Hub** (próxima etapa) vai ler este mesmo banco para transmitir pela rede de casa.
+
+## Hub (streaming na rede de casa)
+
+- O **Klipfy do PC é o servidor** (`HubServer`, Kestrel na porta 8090). O **Hub é só quem assiste**: hoje o app web
+  (abre em qualquer navegador da casa); depois, o app Android, usando a MESMA API.
+- A API entrega a biblioteca já organizada (`LibraryTree`), as miniaturas e o vídeo com Range (dá para pular).
+- Formatos que o navegador não abre (MKV, AVI, HEVC...) são convertidos ao vivo pelo ffmpeg (`/api/transcode`);
+  vídeo que já é H.264 só troca de "caixa" (quase não usa o PC). `/api/seekpoint` diz onde o vídeo vai começar de verdade.
+- O progresso volta para o mesmo banco: "continuar assistindo" funciona entre PC, celular e TV.
+- Código de acesso opcional (cookie `kcode`).

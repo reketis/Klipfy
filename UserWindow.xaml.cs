@@ -230,6 +230,8 @@ internal partial class UserWindow : Window, IShell
         Term("klipfy", "OK", "Klipfy iniciado.");
         // Biblioteca: abre o banco e começa a procurar vídeos em segundo plano.
         Library.Start();
+        // Hub: se estava ligado da última vez, liga de novo (streaming na rede de casa).
+        if (Settings.HubEnabled) _ = HubServer.StartAsync();
         await RefreshEngine();
         await AutoUpdate();
         RefreshRetry();
@@ -238,6 +240,7 @@ internal partial class UserWindow : Window, IShell
     void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
     {
         _cts?.Cancel();
+        try { Task.Run(HubServer.StopAsync).Wait(1500); } catch { }
         Library.Stop();
     }
 

@@ -1,0 +1,13 @@
+{
+  "name": "Klipfy Hub",
+  "short_name": "Klipfy Hub",
+  "description": "Seus vídeos do PC na TV e no celular, pela rede de casa.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B0D10",
+  "theme_color": "#0B0D10",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -52,6 +52,12 @@
     <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
 
+  <!-- Hub: o servidor web do próprio .NET (Kestrel) + o app do Hub (HTML/CSS/JS) embutido no .exe. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <EmbeddedResource Include="Modules\Hub\web\*" LogicalName="hub/%(Filename)%(Extension)" />
+  </ItemGroup>
+
   <ItemGroup>
     <!-- Resource = embute o ícone DENTRO do .exe. É o que permite Icon="klipfy.ico" funcionar no MainWindow.xaml. -->
     <Resource Include="klipfy.ico" />

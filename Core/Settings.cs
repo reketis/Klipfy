@@ -53,6 +53,33 @@ static class Settings
     public static bool UpdatedToday => Read(UpdateFile) == DateTime.Now.ToString("yyyy-MM-dd");
     public static void MarkUpdatedToday() => Write(UpdateFile, DateTime.Now.ToString("yyyy-MM-dd"));
 
+    static string HubFile => Path.Combine(Dir, "hub.txt");
+
+    /// <summary>Hub (streaming na rede de casa): ligado? Liga sozinho quando o Klipfy abre.</summary>
+    public static bool HubEnabled
+    {
+        get => HubValue(0) == "on";
+        set => SaveHub(value ? "on" : "off", HubPort, HubCode);
+    }
+
+    /// <summary>Porta do Hub (padrão 8090).</summary>
+    public static int HubPort => int.TryParse(HubValue(1), out var p) && p is > 1024 and < 65536 ? p : 8090;
+
+    /// <summary>Código de acesso do Hub ("" = sem código).</summary>
+    public static string HubCode
+    {
+        get => HubValue(2);
+        set => SaveHub(HubEnabled ? "on" : "off", HubPort, value ?? "");
+    }
+
+    // hub.txt = "on|8090|1234"
+    static string HubValue(int i)
+    {
+        var parts = Read(HubFile).Split('|');
+        return i < parts.Length ? parts[i].Trim() : "";
+    }
+    static void SaveHub(string state, int port, string code) => Write(HubFile, $"{state}|{port}|{code}");
+
     /// <summary>Navegador usado como "plano B" quando o YouTube bloqueia. "" = desligado.</summary>
     public static string CookieBrowser
     {

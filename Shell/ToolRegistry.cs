@@ -31,6 +31,7 @@ static class ToolRegistry
         new("download", "Baixar",    "", shell => new DownloadPage(shell)),
         new("library",  "Biblioteca", "\uE8F1", shell => new LibraryPage(shell)),
         new("convert",  "Converter", "", shell => new ConvertPage(shell)),
+        new("hub",      "Hub",       "\uE7F4", shell => new HubPage(shell)),
         // Futuras ferramentas entram aqui, ex.:
         // new("transcribe", "Transcrever", "", shell => new TranscribePage(shell)),
         new("settings", "Ajustes",   "", shell => new SettingsPage(shell), DevLabel: "Ferramentas"),
