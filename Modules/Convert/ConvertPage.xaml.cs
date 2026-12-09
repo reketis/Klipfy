@@ -18,7 +18,7 @@ using Microsoft.Win32;
 
 namespace Klipfy;
 
-public partial class ConvertPage : UserControl, IShellPage
+public partial class ConvertPage : UserControl, IShellPage, IAcceptsFiles
 {
     readonly IShell _shell;
     readonly bool _ready;
@@ -109,6 +109,9 @@ public partial class ConvertPage : UserControl, IShellPage
         double mb = bytes / 1024d / 1024d;
         return mb >= 1024 ? $"{mb / 1024:0.0} GB" : mb >= 1 ? $"{mb:0.0} MB" : $"{bytes / 1024d:0} KB";
     }
+
+    /// <summary>Arquivos mandados por outra página (ex.: "Enviar para Converter" na Biblioteca).</summary>
+    public void AcceptFiles(IEnumerable<string> files) => AddFiles(files);
 
     void AddFiles(IEnumerable<string> files)
     {

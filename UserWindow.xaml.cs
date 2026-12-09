@@ -103,6 +103,12 @@ internal partial class UserWindow : Window, IShell
         StateChanged?.Invoke();
     }
 
+    public void SendFiles(string tag, IEnumerable<string> files)
+    {
+        if (GetPage(tag) is IAcceptsFiles target) target.AcceptFiles(files);
+        Navigate(tag);
+    }
+
     public void Navigate(string tag)
     {
         if (_navButtons.TryGetValue(tag, out var rb))
@@ -222,12 +228,18 @@ internal partial class UserWindow : Window, IShell
         Navigate(ToolRegistry.All[0].Tag);
         LogFile.Cleanup();
         Term("klipfy", "OK", "Klipfy iniciado.");
+        // Biblioteca: abre o banco e começa a procurar vídeos em segundo plano.
+        Library.Start();
         await RefreshEngine();
         await AutoUpdate();
         RefreshRetry();
     }
 
-    void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e) => _cts?.Cancel();
+    void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        _cts?.Cancel();
+        Library.Stop();
+    }
 
     // ================================================================== atalhos de teclado
     void Window_PreviewKeyDown(object sender, KeyEventArgs e)

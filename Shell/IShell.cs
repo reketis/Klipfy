@@ -11,6 +11,7 @@
 // =====================================================================================
 
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Klipfy;
@@ -47,6 +48,15 @@ interface IShell
 
     /// <summary>Janelinha de confirmação dentro do app (sem a caixa cinza do Windows).</summary>
     Task<bool> ConfirmAsync(string title, string message, string confirmText);
+
+    /// <summary>Entrega arquivos para outra ferramenta e abre ela (ex.: Biblioteca -> Converter).</summary>
+    void SendFiles(string tag, IEnumerable<string> files);
+}
+
+/// <summary>Página que aceita receber arquivos de outra página (ex.: o Converter).</summary>
+interface IAcceptsFiles
+{
+    void AcceptFiles(IEnumerable<string> files);
 }
 
 /// <summary>O que uma página pode (opcionalmente) dizer para a janela.</summary>

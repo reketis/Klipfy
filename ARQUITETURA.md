@@ -16,9 +16,18 @@ KlipfyVexa/
 │  ├─ Download/
 │  │  ├─ DownloadEngine.cs    A fila: playlists, pausas anti-bloqueio, histórico, repescagem...
 │  │  └─ DownloadPage.xaml    Página "Baixar" do modo usuário
-│  └─ Convert/
-│     ├─ ConvertEngine.cs     Converter / comprimir / extrair áudio (ffmpeg)
-│     └─ ConvertPage.xaml     Página "Converter" do modo usuário
+│  ├─ Convert/
+│  │  ├─ ConvertEngine.cs     Converter / comprimir / extrair áudio (ffmpeg)
+│  │  └─ ConvertPage.xaml     Página "Converter" do modo usuário
+│  └─ Library/                ← a Biblioteca (a base do futuro Hub)
+│     ├─ Library.cs           O cérebro: varredura, movidos/apagados, discos, vigias de pasta, miniaturas
+│     ├─ LibraryDb.cs         Banco SQLite (%LOCALAPPDATA%\Klipfy\biblioteca.db)
+│     ├─ LibraryModels.cs     As fichas: MediaItem, VolumeRow, FolderRow
+│     ├─ MediaIdentity.cs     O "RG" de cada arquivo (ID do Klipfy ou impressão digital)
+│     ├─ Volumes.cs           Discos conectados, pelo número de série
+│     ├─ FileProbe.cs         ffprobe (duração/resolução/link gravado) e miniaturas (ffmpeg)
+│     ├─ LibraryPage.xaml     Página "Biblioteca" (grade virtualizada)
+│     └─ PlayerWindow.xaml    Player com VLC (LibVLCSharp)
 │
 ├─ Shell/                     ← a "casca" do modo usuário
 │  ├─ IShell.cs               Contrato entre a janela e as páginas
@@ -26,7 +35,6 @@ KlipfyVexa/
 │  └─ SettingsPage.xaml       Página "Ajustes"
 │
 ├─ UserWindow.xaml            A janela: menu lateral + página + fila à direita + terminal do modo dev (Ctrl+D)
-├─ MainWindow.xaml            (antiga, não é mais aberta: pode apagar com git rm)
 └─ App.xaml(.cs)              Início: abre o modo salvo, ou roda sem janela (modo Vexa)
 ```
 
@@ -68,3 +76,13 @@ e nada do que já existia foi mexido.
 - **Motor não conhece tela.** Nada em `Core/` ou `*Engine.cs` usa WPF. É isso que permite o modo Vexa (sem janela).
 - **Página não conhece a janela.** Página fala só com o `IShell`. Trocar o design da janela não quebra as páginas.
 - **Uma ferramenta = uma pasta.** Se um arquivo precisa ser mexido por duas ferramentas diferentes, ele provavelmente pertence a `Core/`.
+
+## Biblioteca
+
+- **O arquivo nunca vai para o banco.** O banco guarda só a ficha: ID, título, disco (número de série) e caminho sem a letra.
+- **ID que não muda:** baixado pelo Klipfy = `plataforma-ID` (ex.: `youtube-dQw4w9WgXcQ`, lido do `[ID]` no nome ou do link
+  gravado dentro do arquivo); do PC = `local-` + impressão digital (tamanho + começo + fim do arquivo).
+- **Movido/renomeado** = mesma impressão digital em outro lugar: só atualiza o caminho. **Apagado** = some da lista.
+- **Disco desconectado** = as fichas ficam (offline). Quando ele volta, a pasta é relida.
+- O Baixar avisa a Biblioteca a cada arquivo pronto (`Library.RegisterDownload`).
+- O **Hub** (próxima etapa) vai ler este mesmo banco para transmitir pela rede de casa.

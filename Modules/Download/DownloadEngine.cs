@@ -491,6 +491,8 @@ static class DownloadEngine
                 if (plat == "TikTok" && IsVideoFormat(req.Format) && !(req.Format ?? "").EndsWith(":mkv"))
                     file = await ConvertToUniversal(ffmpeg, file, o, ct);
                 await o.Send("FILE", file);
+                // Entra direto na Biblioteca, já com o ID do vídeo e o link de origem.
+                Library.RegisterDownload(file, q.Url);
             }
             if (st is DlStatus.Ok or DlStatus.Skipped) usedFolders.Add(folder);
             await o.Send("RESULT", $"{st}|{q.Url}|{file ?? ""}");

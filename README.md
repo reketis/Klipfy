@@ -1,6 +1,6 @@
 # Klipfy
 
-**Baixe e converta vídeos e áudios no Windows e no Android, sem complicação.**
+**Baixe e converta vídeos e áudios no Windows, sem complicação.**
 
 Cole o link, escolha vídeo ou só o áudio, e pronto. O Klipfy funciona com YouTube, TikTok, Instagram, X (Twitter), Facebook, playlists e muitos outros sites.
 
@@ -12,15 +12,6 @@ Não precisa instalar: é só abrir.
 > **"O Windows protegeu o computador"?** Isso aparece porque o Klipfy é um programa novo e ainda não tem assinatura digital paga.
 > Clique em **Mais informações** → **Executar assim mesmo**.
 
-### 📱 Android
-
-Também em **[Releases](../../releases/latest)**: baixe o `Klipfy-1.0.0-android.apk` no celular e abra.
-O Android vai pedir para **permitir instalar apps desta fonte**: permita e volte.
-Se o Play Protect avisar, toque em **Mais detalhes** → **Instalar assim mesmo**.
-Dica: no YouTube ou TikTok, toque em **Compartilhar → Klipfy** para mandar o link direto.
-
-**Requisitos:** Android 8 ou mais novo.
-
 ## O que ele faz
 
 - **Vários links de uma vez**: cole um por linha. Playlists viram uma fila.
@@ -28,6 +19,7 @@ Dica: no YouTube ou TikTok, toque em **Compartilhar → Klipfy** para mandar o l
 - **Só o áudio**: MP3, M4A, OPUS, WAV ou FLAC, na qualidade que você quiser.
 - **Organizado**: cada plataforma ganha a sua pasta (`YouTube`, `TikTok`, `Instagram`…).
 - **Vídeos do TikTok que abrem em qualquer lugar**: convertidos para H.264 automaticamente.
+- **Biblioteca com player**: tudo o que você baixou + os vídeos e músicas das suas pastas, com miniaturas, busca e "continuar assistindo". Lembra de HD externo desconectado.
 - **Converter arquivos do PC**: MP4 universal, comprimir vídeo, extrair MP3/M4A. É só arrastar.
 - **Não baixa duas vezes**: o Klipfy lembra o que já baixou.
 - **Anti-bloqueio**: pausas automáticas e nova tentativa sozinha se o YouTube bloquear.
@@ -56,8 +48,7 @@ Respeite os direitos autorais e os termos de uso de cada site.
 
 ## Para desenvolvedores
 
-- **Windows**: C# (.NET 8, WPF), na raiz deste repositório. A estrutura está explicada em [ARQUITETURA.md](ARQUITETURA.md).
-- **Android**: Kotlin + Jetpack Compose, na pasta [`android/`](android). Abra essa pasta no Android Studio.
+Projeto em C# (.NET 8, WPF). A estrutura está explicada em [ARQUITETURA.md](ARQUITETURA.md).
 
 ```powershell
 # Sua versão (com modo dev, Ctrl+D)

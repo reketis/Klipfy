@@ -10,7 +10,6 @@
         Title="Klipfy"
         Width="1320" Height="840" MinWidth="1040" MinHeight="620"
         WindowStartupLocation="CenterScreen"
-        Icon="klipfy.ico"
         Background="{StaticResource BgBrush}"
         Foreground="{StaticResource TextBrush}"
         FontFamily="{StaticResource UiFont}" FontSize="13.5"

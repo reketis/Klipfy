@@ -32,6 +32,26 @@
     <DefineConstants>$(DefineConstants);PUBLIC_BUILD</DefineConstants>
   </PropertyGroup>
 
+  <!-- Pacotes da Biblioteca (o "dotnet build" baixa sozinho na primeira vez):
+       Microsoft.Data.Sqlite      = o banco da biblioteca (um arquivo só, sem servidor)
+       LibVLCSharp.WPF            = o player (VLC) dentro da janela
+       VideoLAN.LibVLC.Windows    = as DLLs do VLC em si -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.*" />
+    <PackageReference Include="LibVLCSharp.WPF" Version="3.*" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.*" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- Só as DLLs do VLC de 64 bits (as de 32 bits deixariam o Klipfy ainda maior). -->
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+    <!-- .exe de arquivo único: as DLLs (SQLite e VLC) vão DENTRO do .exe e são extraídas sozinhas ao abrir. -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <!-- Comprime o que vai dentro do .exe (o VLC é grande; assim o arquivo fica bem menor). -->
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+
   <ItemGroup>
     <!-- Resource = embute o ícone DENTRO do .exe. É o que permite Icon="klipfy.ico" funcionar no MainWindow.xaml. -->
     <Resource Include="klipfy.ico" />

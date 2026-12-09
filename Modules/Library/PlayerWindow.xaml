@@ -1,0 +1,107 @@
+<!-- ===================================================================================== -->
+<!-- PlayerWindow.xaml  =  O PLAYER DA BIBLIOTECA                                              -->
+<!-- O vídeo é desenhado pelo VLC (LibVLC), que abre praticamente qualquer formato: MP4, MKV, -->
+<!-- WEBM, AVI, MOV, MP3, OPUS, FLAC...                                                        -->
+<!-- Os controles ficam DENTRO do VideoView (é a única forma de aparecerem por cima do vídeo). -->
+<!-- ===================================================================================== -->
+<Window x:Class="Klipfy.PlayerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vlc="clr-namespace:LibVLCSharp.WPF;assembly=LibVLCSharp.WPF"
+        x:ClassModifier="internal"
+        Title="Klipfy" Width="1120" Height="680" MinWidth="520" MinHeight="320"
+        Background="Black" Foreground="{StaticResource TextBrush}" FontFamily="{StaticResource UiFont}"
+        WindowStartupLocation="CenterOwner"
+        SourceInitialized="Window_SourceInitialized" Closing="Window_Closing" PreviewKeyDown="AnyKeyDown">
+    <vlc:VideoView x:Name="Video" Background="Black">
+        <!-- Fundo quase transparente (#01...): sem ele os cliques "atravessam" e não chegam aqui. -->
+        <Grid x:Name="Overlay" Background="#01000000" Focusable="True"
+              MouseMove="Overlay_MouseMove" MouseLeftButtonDown="Overlay_MouseLeftButtonDown" PreviewKeyDown="AnyKeyDown">
+
+            <!-- Capa (música) ou aviso no meio -->
+            <Image x:Name="Cover" Stretch="Uniform" MaxWidth="520" MaxHeight="520" Margin="40" Visibility="Collapsed" IsHitTestVisible="False"/>
+            <TextBlock x:Name="AudioIcon" Text="&#xE8D6;" FontFamily="{StaticResource IconFont}" FontSize="120" Foreground="#33FFFFFF"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" IsHitTestVisible="False"/>
+            <Border x:Name="CenterBadge" Width="84" Height="84" CornerRadius="42" Background="#99000000"
+                    HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" IsHitTestVisible="False">
+                <TextBlock x:Name="CenterIcon" Text="&#xE768;" FontFamily="{StaticResource IconFont}" FontSize="34" Foreground="White"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4,0,0,0"/>
+            </Border>
+            <TextBlock x:Name="TxtMessage" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#CCFFFFFF" FontSize="14"
+                       TextWrapping="Wrap" TextAlignment="Center" MaxWidth="460" Visibility="Collapsed" IsHitTestVisible="False"/>
+
+            <!-- Barra de cima: título -->
+            <Border x:Name="TopBar" VerticalAlignment="Top" Padding="22,16,22,40">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#CC000000" Offset="0"/>
+                        <GradientStop Color="#00000000" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Style="{StaticResource SmallBtn}" Background="#33FFFFFF" BorderBrush="Transparent" Margin="0"
+                            ToolTip="Fechar (Esc)" Click="BtnClose_Click">
+                        <TextBlock Text="&#xE711;" FontFamily="{StaticResource IconFont}" FontSize="11" Foreground="White"/>
+                    </Button>
+                    <StackPanel>
+                        <TextBlock x:Name="TxtTitle" FontFamily="{StaticResource DisplayFont}" FontSize="17" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock x:Name="TxtSub" FontSize="12" Foreground="#B3FFFFFF" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <!-- Barra de baixo: controles -->
+            <Border x:Name="BottomBar" VerticalAlignment="Bottom" Padding="22,50,22,16">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#00000000" Offset="0"/>
+                        <GradientStop Color="#E6000000" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <StackPanel>
+                    <!-- Linha do tempo (arrastável) -->
+                    <Grid x:Name="SeekBar" Height="18" Background="Transparent" Cursor="Hand"
+                          MouseLeftButtonDown="SeekBar_MouseDown" MouseMove="SeekBar_MouseMove" MouseLeftButtonUp="SeekBar_MouseUp">
+                        <Border Height="4" CornerRadius="2" Background="#4DFFFFFF" VerticalAlignment="Center"/>
+                        <Border x:Name="SeekFill" Height="4" CornerRadius="2" Background="{StaticResource AccentLineBrush}" HorizontalAlignment="Left" VerticalAlignment="Center" Width="0"/>
+                        <Ellipse x:Name="SeekThumb" Width="14" Height="14" Fill="White" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="-7,0,0,0"/>
+                        <Border x:Name="SeekTip" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,22" CornerRadius="6" Padding="7,3"
+                                Background="#E6000000" Visibility="Collapsed" IsHitTestVisible="False">
+                            <TextBlock x:Name="TxtSeekTip" FontFamily="{StaticResource MonoFont}" FontSize="11" Foreground="White"/>
+                        </Border>
+                    </Grid>
+
+                    <DockPanel Margin="0,10,0,0">
+                        <!-- Direita: volume + tela cheia -->
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="BtnMute" Style="{StaticResource LinkBtn}" Foreground="White" Margin="0,0,10,0" ToolTip="Mudo (M)" Click="BtnMute_Click">
+                                <TextBlock x:Name="MuteIcon" Text="&#xE767;" FontFamily="{StaticResource IconFont}" FontSize="17"/>
+                            </Button>
+                            <Grid x:Name="VolBar" Width="90" Height="18" Background="Transparent" Cursor="Hand" Margin="0,0,18,0"
+                                  MouseLeftButtonDown="VolBar_MouseDown" MouseMove="VolBar_MouseMove" MouseLeftButtonUp="VolBar_MouseUp">
+                                <Border Height="4" CornerRadius="2" Background="#4DFFFFFF" VerticalAlignment="Center"/>
+                                <Border x:Name="VolFill" Height="4" CornerRadius="2" Background="White" HorizontalAlignment="Left" VerticalAlignment="Center" Width="90"/>
+                            </Grid>
+                            <Button Style="{StaticResource LinkBtn}" Foreground="White" ToolTip="Tela cheia (F)" Click="BtnFull_Click">
+                                <TextBlock x:Name="FullIcon" Text="&#xE740;" FontFamily="{StaticResource IconFont}" FontSize="17"/>
+                            </Button>
+                        </StackPanel>
+                        <!-- Esquerda: play, voltar/avançar, tempo -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button Style="{StaticResource LinkBtn}" Foreground="White" ToolTip="Voltar 10 s (←)" Click="BtnBack_Click">
+                                <TextBlock Text="&#xE72B;" FontFamily="{StaticResource IconFont}" FontSize="18"/>
+                            </Button>
+                            <Button x:Name="BtnPlay" Style="{StaticResource LinkBtn}" Foreground="White" Margin="16,0" ToolTip="Play / pausa (espaço)" Click="BtnPlay_Click">
+                                <TextBlock x:Name="PlayIcon" Text="&#xE769;" FontFamily="{StaticResource IconFont}" FontSize="24"/>
+                            </Button>
+                            <Button Style="{StaticResource LinkBtn}" Foreground="White" ToolTip="Avançar 10 s (→)" Click="BtnFwd_Click">
+                                <TextBlock Text="&#xE72A;" FontFamily="{StaticResource IconFont}" FontSize="18"/>
+                            </Button>
+                            <TextBlock x:Name="TxtTime" FontFamily="{StaticResource MonoFont}" FontSize="12.5" Foreground="White" Margin="20,0,0,0" VerticalAlignment="Center" Text="0:00 / 0:00"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </vlc:VideoView>
+</Window>

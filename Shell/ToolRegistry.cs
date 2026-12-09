@@ -29,9 +29,9 @@ static class ToolRegistry
     public static readonly IReadOnlyList<ToolInfo> All = new List<ToolInfo>
     {
         new("download", "Baixar",    "", shell => new DownloadPage(shell)),
+        new("library",  "Biblioteca", "\uE8F1", shell => new LibraryPage(shell)),
         new("convert",  "Converter", "", shell => new ConvertPage(shell)),
         // Futuras ferramentas entram aqui, ex.:
-        // new("library",    "Biblioteca",  "", shell => new LibraryPage(shell)),
         // new("transcribe", "Transcrever", "", shell => new TranscribePage(shell)),
         new("settings", "Ajustes",   "", shell => new SettingsPage(shell), DevLabel: "Ferramentas"),
     };
