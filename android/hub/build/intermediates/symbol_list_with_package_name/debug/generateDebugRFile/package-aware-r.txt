@@ -1,0 +1,9 @@
+com.vexa.klipfy.hub
+color hub_accent
+color hub_bg
+drawable banner
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+mipmap ic_launcher
+string app_name
+style Theme_KlipfyHub

@@ -1,0 +1,284 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.vexa.klipfy.hub"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="26"
+8-->INJECTED
+9        android:targetSdkVersion="37" />
+9-->INJECTED
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:4:5-67
+11-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:4:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:5:5-79
+12-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:5:22-76
+13
+14    <!-- Para aparecer também em TV Android / Google TV (sem tela de toque, com controle remoto). -->
+15    <uses-feature
+15-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:8:5-87
+16        android:name="android.software.leanback"
+16-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:8:19-59
+17        android:required="false" />
+17-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:8:60-84
+18    <uses-feature
+18-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:9:5-90
+19        android:name="android.hardware.touchscreen"
+19-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:9:19-62
+20        android:required="false" />
+20-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:9:63-87
+21    <uses-feature
+21-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:10:5-85
+22        android:name="android.hardware.camera"
+22-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:10:19-57
+23        android:required="false" />
+23-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:10:58-82
+24
+25    <permission
+25-->[androidx.core:core:1.19.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\0f4f604ec0296e1552e879cf9e50cbcd\transformed\core-1.19.1\AndroidManifest.xml:22:5-24:47
+26        android:name="com.vexa.klipfy.hub.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+26-->[androidx.core:core:1.19.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\0f4f604ec0296e1552e879cf9e50cbcd\transformed\core-1.19.1\AndroidManifest.xml:23:9-81
+27        android:protectionLevel="signature" />
+27-->[androidx.core:core:1.19.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\0f4f604ec0296e1552e879cf9e50cbcd\transformed\core-1.19.1\AndroidManifest.xml:24:9-44
+28
+29    <uses-permission android:name="com.vexa.klipfy.hub.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- usesCleartextTraffic: o PC fala "http" (sem cadeado) dentro da rede de casa. -->
+29-->[androidx.core:core:1.19.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\0f4f604ec0296e1552e879cf9e50cbcd\transformed\core-1.19.1\AndroidManifest.xml:26:5-97
+29-->[androidx.core:core:1.19.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\0f4f604ec0296e1552e879cf9e50cbcd\transformed\core-1.19.1\AndroidManifest.xml:26:22-94
+30    <application
+30-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:13:5-41:19
+31        android:name="com.vexa.klipfy.hub.HubApp"
+31-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:14:9-31
+32        android:allowBackup="true"
+32-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:15:9-35
+33        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+33-->[androidx.core:core:1.19.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\0f4f604ec0296e1552e879cf9e50cbcd\transformed\core-1.19.1\AndroidManifest.xml:28:18-86
+34        android:banner="@drawable/banner"
+34-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:18:9-42
+35        android:debuggable="true"
+36        android:extractNativeLibs="false"
+36-->INJECTED
+37        android:icon="@mipmap/ic_launcher"
+37-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:16:9-43
+38        android:label="@string/app_name"
+38-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:19:9-41
+39        android:roundIcon="@mipmap/ic_launcher"
+39-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:17:9-48
+40        android:supportsRtl="true"
+40-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:20:9-35
+41        android:testOnly="true"
+42        android:theme="@style/Theme.KlipfyHub"
+42-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:22:9-47
+43        android:usesCleartextTraffic="true" >
+43-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:21:9-44
+44        <activity
+44-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:24:9-35:20
+45            android:name="com.vexa.klipfy.hub.MainActivity"
+45-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:25:13-41
+46            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize"
+46-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:28:13-106
+47            android:exported="true"
+47-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:26:13-36
+48            android:launchMode="singleTask"
+48-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:27:13-44
+49            android:theme="@style/Theme.KlipfyHub" >
+49-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:29:13-51
+50            <intent-filter>
+50-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:30:13-34:29
+51                <action android:name="android.intent.action.MAIN" />
+51-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:31:17-69
+51-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:31:25-66
+52
+53                <category android:name="android.intent.category.LAUNCHER" />
+53-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:32:17-77
+53-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:32:27-74
+54                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+54-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:33:17-86
+54-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:33:27-83
+55            </intent-filter>
+56        </activity>
+57
+58        <!-- Leitor de QR Code do Google: baixa o módulo junto com o app (funciona sem internet depois). -->
+59        <meta-data
+59-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:38:9-40:42
+60            android:name="com.google.mlkit.vision.DEPENDENCIES"
+60-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:39:13-64
+61            android:value="barcode_ui" />
+61-->D:\Vexa\KlipfyVexa\android\hub\src\main\AndroidManifest.xml:40:13-39
+62        <!--
+63        This activity is an invisible delegate activity to start scanner activity
+64        and receive result, so it's unnecessary to support screen orientation and
+65        we can avoid any side effect from activity recreation in any case.
+66        -->
+67        <activity
+67-->[com.google.android.gms:play-services-code-scanner:16.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\b069bc8b51cac37543f6a292f153a9bf\transformed\play-services-code-scanner-16.1.0\AndroidManifest.xml:15:9-20:20
+68            android:name="com.google.mlkit.vision.codescanner.internal.GmsBarcodeScanningDelegateActivity"
+68-->[com.google.android.gms:play-services-code-scanner:16.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\b069bc8b51cac37543f6a292f153a9bf\transformed\play-services-code-scanner-16.1.0\AndroidManifest.xml:16:13-107
+69            android:exported="false"
+69-->[com.google.android.gms:play-services-code-scanner:16.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\b069bc8b51cac37543f6a292f153a9bf\transformed\play-services-code-scanner-16.1.0\AndroidManifest.xml:17:13-37
+70            android:screenOrientation="portrait" >
+70-->[com.google.android.gms:play-services-code-scanner:16.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\b069bc8b51cac37543f6a292f153a9bf\transformed\play-services-code-scanner-16.1.0\AndroidManifest.xml:18:13-49
+71        </activity>
+72
+73        <service
+73-->[com.google.mlkit:vision-common:17.0.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\61aba2d84ad73c9033995bb1b77592de\transformed\vision-common-17.0.0\AndroidManifest.xml:9:9-15:19
+74            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+74-->[com.google.mlkit:vision-common:17.0.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\61aba2d84ad73c9033995bb1b77592de\transformed\vision-common-17.0.0\AndroidManifest.xml:10:13-91
+75            android:directBootAware="true"
+75-->[com.google.mlkit:common:18.9.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\60b60f4b26ad392537874d3d46d4f317\transformed\common-18.9.0\AndroidManifest.xml:17:13-43
+76            android:exported="false" >
+76-->[com.google.mlkit:vision-common:17.0.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\61aba2d84ad73c9033995bb1b77592de\transformed\vision-common-17.0.0\AndroidManifest.xml:11:13-37
+77            <meta-data
+77-->[com.google.mlkit:vision-common:17.0.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\61aba2d84ad73c9033995bb1b77592de\transformed\vision-common-17.0.0\AndroidManifest.xml:12:13-14:85
+78                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+78-->[com.google.mlkit:vision-common:17.0.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\61aba2d84ad73c9033995bb1b77592de\transformed\vision-common-17.0.0\AndroidManifest.xml:13:17-124
+79                android:value="com.google.firebase.components.ComponentRegistrar" />
+79-->[com.google.mlkit:vision-common:17.0.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\61aba2d84ad73c9033995bb1b77592de\transformed\vision-common-17.0.0\AndroidManifest.xml:14:17-82
+80            <meta-data
+80-->[com.google.mlkit:common:18.9.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\60b60f4b26ad392537874d3d46d4f317\transformed\common-18.9.0\AndroidManifest.xml:20:13-22:85
+81                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+81-->[com.google.mlkit:common:18.9.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\60b60f4b26ad392537874d3d46d4f317\transformed\common-18.9.0\AndroidManifest.xml:21:17-120
+82                android:value="com.google.firebase.components.ComponentRegistrar" />
+82-->[com.google.mlkit:common:18.9.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\60b60f4b26ad392537874d3d46d4f317\transformed\common-18.9.0\AndroidManifest.xml:22:17-82
+83        </service>
+84
+85        <provider
+85-->[com.google.mlkit:common:18.9.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\60b60f4b26ad392537874d3d46d4f317\transformed\common-18.9.0\AndroidManifest.xml:9:9-13:38
+86            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+86-->[com.google.mlkit:common:18.9.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\60b60f4b26ad392537874d3d46d4f317\transformed\common-18.9.0\AndroidManifest.xml:10:13-78
+87            android:authorities="com.vexa.klipfy.hub.mlkitinitprovider"
+87-->[com.google.mlkit:common:18.9.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\60b60f4b26ad392537874d3d46d4f317\transformed\common-18.9.0\AndroidManifest.xml:11:13-69
+88            android:exported="false"
+88-->[com.google.mlkit:common:18.9.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\60b60f4b26ad392537874d3d46d4f317\transformed\common-18.9.0\AndroidManifest.xml:12:13-37
+89            android:initOrder="99" />
+89-->[com.google.mlkit:common:18.9.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\60b60f4b26ad392537874d3d46d4f317\transformed\common-18.9.0\AndroidManifest.xml:13:13-35
+90
+91        <activity
+91-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\5adfbb0c7ae72472c251e8b6ac74912d\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:9-22:45
+92            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+92-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\5adfbb0c7ae72472c251e8b6ac74912d\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:19-85
+93            android:exported="false"
+93-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\5adfbb0c7ae72472c251e8b6ac74912d\transformed\play-services-base-18.1.0\AndroidManifest.xml:22:19-43
+94            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+94-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\5adfbb0c7ae72472c251e8b6ac74912d\transformed\play-services-base-18.1.0\AndroidManifest.xml:21:19-78
+95
+96        <meta-data
+96-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\4ed06ed0462e8d66c69aa4249b9307c4\transformed\play-services-basement-18.1.0\AndroidManifest.xml:21:9-23:69
+97            android:name="com.google.android.gms.version"
+97-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\4ed06ed0462e8d66c69aa4249b9307c4\transformed\play-services-basement-18.1.0\AndroidManifest.xml:22:13-58
+98            android:value="@integer/google_play_services_version" />
+98-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\4ed06ed0462e8d66c69aa4249b9307c4\transformed\play-services-basement-18.1.0\AndroidManifest.xml:23:13-66
+99
+100        <provider
+100-->[androidx.emoji2:emoji2:1.4.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\a0d86edf73a59c65d8b5bde441d3d05d\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+101            android:name="androidx.startup.InitializationProvider"
+101-->[androidx.emoji2:emoji2:1.4.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\a0d86edf73a59c65d8b5bde441d3d05d\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
+102            android:authorities="com.vexa.klipfy.hub.androidx-startup"
+102-->[androidx.emoji2:emoji2:1.4.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\a0d86edf73a59c65d8b5bde441d3d05d\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
+103            android:exported="false" >
+103-->[androidx.emoji2:emoji2:1.4.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\a0d86edf73a59c65d8b5bde441d3d05d\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
+104            <meta-data
+104-->[androidx.emoji2:emoji2:1.4.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\a0d86edf73a59c65d8b5bde441d3d05d\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+105                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+105-->[androidx.emoji2:emoji2:1.4.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\a0d86edf73a59c65d8b5bde441d3d05d\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+106                android:value="androidx.startup" />
+106-->[androidx.emoji2:emoji2:1.4.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\a0d86edf73a59c65d8b5bde441d3d05d\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+107            <meta-data
+107-->[androidx.lifecycle:lifecycle-process:2.11.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\282ebf7e4608fab0a197cf03dbfbab67\transformed\lifecycle-process-2.11.1\AndroidManifest.xml:29:13-31:52
+108                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+108-->[androidx.lifecycle:lifecycle-process:2.11.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\282ebf7e4608fab0a197cf03dbfbab67\transformed\lifecycle-process-2.11.1\AndroidManifest.xml:30:17-78
+109                android:value="androidx.startup" />
+109-->[androidx.lifecycle:lifecycle-process:2.11.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\282ebf7e4608fab0a197cf03dbfbab67\transformed\lifecycle-process-2.11.1\AndroidManifest.xml:31:17-49
+110            <meta-data
+110-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:29:13-31:52
+111                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+111-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:30:17-85
+112                android:value="androidx.startup" />
+112-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:31:17-49
+113        </provider>
+114
+115        <uses-library
+115-->[androidx.window:window:1.5.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\9b2ebbd12f66df7c15507f485847819b\transformed\window-1.5.0\AndroidManifest.xml:23:9-25:40
+116            android:name="androidx.window.extensions"
+116-->[androidx.window:window:1.5.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\9b2ebbd12f66df7c15507f485847819b\transformed\window-1.5.0\AndroidManifest.xml:24:13-54
+117            android:required="false" />
+117-->[androidx.window:window:1.5.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\9b2ebbd12f66df7c15507f485847819b\transformed\window-1.5.0\AndroidManifest.xml:25:13-37
+118        <uses-library
+118-->[androidx.window:window:1.5.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\9b2ebbd12f66df7c15507f485847819b\transformed\window-1.5.0\AndroidManifest.xml:26:9-28:40
+119            android:name="androidx.window.sidecar"
+119-->[androidx.window:window:1.5.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\9b2ebbd12f66df7c15507f485847819b\transformed\window-1.5.0\AndroidManifest.xml:27:13-51
+120            android:required="false" />
+120-->[androidx.window:window:1.5.0] C:\Users\clari\.gradle\caches\9.6.0\transforms\9b2ebbd12f66df7c15507f485847819b\transformed\window-1.5.0\AndroidManifest.xml:28:13-37
+121
+122        <service
+122-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\clari\.gradle\caches\9.6.0\transforms\3becc8329d30c1c7e6d9a5e6a282617e\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:29:9-35:19
+123            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+123-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\clari\.gradle\caches\9.6.0\transforms\3becc8329d30c1c7e6d9a5e6a282617e\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:30:13-103
+124            android:exported="false" >
+124-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\clari\.gradle\caches\9.6.0\transforms\3becc8329d30c1c7e6d9a5e6a282617e\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:31:13-37
+125            <meta-data
+125-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\clari\.gradle\caches\9.6.0\transforms\3becc8329d30c1c7e6d9a5e6a282617e\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:32:13-34:39
+126                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+126-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\clari\.gradle\caches\9.6.0\transforms\3becc8329d30c1c7e6d9a5e6a282617e\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:33:17-94
+127                android:value="cct" />
+127-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\clari\.gradle\caches\9.6.0\transforms\3becc8329d30c1c7e6d9a5e6a282617e\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:34:17-36
+128        </service>
+129        <service
+129-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\clari\.gradle\caches\9.6.0\transforms\31874f1c9bf863d8c08eb8d317c21c71\transformed\transport-runtime-2.2.6\AndroidManifest.xml:26:9-30:19
+130            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+130-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\clari\.gradle\caches\9.6.0\transforms\31874f1c9bf863d8c08eb8d317c21c71\transformed\transport-runtime-2.2.6\AndroidManifest.xml:27:13-117
+131            android:exported="false"
+131-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\clari\.gradle\caches\9.6.0\transforms\31874f1c9bf863d8c08eb8d317c21c71\transformed\transport-runtime-2.2.6\AndroidManifest.xml:28:13-37
+132            android:permission="android.permission.BIND_JOB_SERVICE" >
+132-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\clari\.gradle\caches\9.6.0\transforms\31874f1c9bf863d8c08eb8d317c21c71\transformed\transport-runtime-2.2.6\AndroidManifest.xml:29:13-69
+133        </service>
+134
+135        <receiver
+135-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\clari\.gradle\caches\9.6.0\transforms\31874f1c9bf863d8c08eb8d317c21c71\transformed\transport-runtime-2.2.6\AndroidManifest.xml:32:9-34:40
+136            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+136-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\clari\.gradle\caches\9.6.0\transforms\31874f1c9bf863d8c08eb8d317c21c71\transformed\transport-runtime-2.2.6\AndroidManifest.xml:33:13-132
+137            android:exported="false" />
+137-->[com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\clari\.gradle\caches\9.6.0\transforms\31874f1c9bf863d8c08eb8d317c21c71\transformed\transport-runtime-2.2.6\AndroidManifest.xml:34:13-37
+138        <receiver
+138-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:34:9-52:20
+139            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+139-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:35:13-76
+140            android:directBootAware="false"
+140-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:36:13-44
+141            android:enabled="true"
+141-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:37:13-35
+142            android:exported="true"
+142-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:38:13-36
+143            android:permission="android.permission.DUMP" >
+143-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:39:13-57
+144            <intent-filter>
+144-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:40:13-42:29
+145                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+145-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:41:17-91
+145-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:41:25-88
+146            </intent-filter>
+147            <intent-filter>
+147-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:43:13-45:29
+148                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+148-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:44:17-85
+148-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:44:25-82
+149            </intent-filter>
+150            <intent-filter>
+150-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:46:13-48:29
+151                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+151-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:47:17-88
+151-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:47:25-85
+152            </intent-filter>
+153            <intent-filter>
+153-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:49:13-51:29
+154                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+154-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:50:17-95
+154-->[androidx.profileinstaller:profileinstaller:1.4.1] C:\Users\clari\.gradle\caches\9.6.0\transforms\d9d8d1c8e6487d93fcd029621bc85e80\transformed\profileinstaller-1.4.1\AndroidManifest.xml:50:25-92
+155            </intent-filter>
+156        </receiver>
+157    </application>
+158
+159</manifest>

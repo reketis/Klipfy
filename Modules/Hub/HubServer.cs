@@ -244,7 +244,10 @@ static class HubServer
     {
         var code = Settings.HubCode;
         if (code == "") return true;
-        return ctx.Request.Cookies.TryGetValue("kcode", out var c) && c == code;
+        // O navegador manda o código num cookie; o app Android manda no endereço (?k=1234) ou no cabeçalho.
+        if (ctx.Request.Cookies.TryGetValue("kcode", out var c) && c == code) return true;
+        if (ctx.Request.Query.TryGetValue("k", out var q) && q.ToString() == code) return true;
+        return ctx.Request.Headers.TryGetValue("X-Klipfy-Code", out var h) && h.ToString() == code;
     }
 
     static IResult Embedded(string file)

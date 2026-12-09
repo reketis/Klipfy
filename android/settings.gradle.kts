@@ -23,5 +23,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Klipfy"
-include(":app")
+include(":app")   // Klipfy (baixar e converter)
+include(":hub")   // Klipfy Hub (assistir a Biblioteca do PC)
  
