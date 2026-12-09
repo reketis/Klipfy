@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="klipfy_bg">#FF0B0D10</color>
+    <color name="klipfy_accent">#FF2563EB</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

@@ -23,6 +23,8 @@
     <Version>1.0.0</Version>
     <Product>Klipfy</Product>
     <Description>Baixa e converte vídeos e áudios (YouTube, TikTok, Instagram e outros).</Description>
+    <!-- A pasta android/ é o app de celular (Kotlin). O .NET não deve olhar nada lá dentro. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);android/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <!-- Edição pública (GitHub): dotnet publish ... -p:PublicBuild=true  -> esconde o modo dev (veja Core/AppInfo.cs). -->

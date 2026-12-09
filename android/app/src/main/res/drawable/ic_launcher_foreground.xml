@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Frente do ícone: o "play" branco do Klipfy (dentro da área segura de 66dp no centro) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M46,38.5 Q46,35 49,36.8 L70.5,51 Q73,53 70.5,55 L49,69.2 Q46,71 46,67.5 Z" />
+</vector>

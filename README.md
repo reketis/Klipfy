@@ -1,6 +1,6 @@
 # Klipfy
 
-**Baixe e converta vídeos e áudios no Windows, sem complicação.**
+**Baixe e converta vídeos e áudios no Windows e no Android, sem complicação.**
 
 Cole o link, escolha vídeo ou só o áudio, e pronto. O Klipfy funciona com YouTube, TikTok, Instagram, X (Twitter), Facebook, playlists e muitos outros sites.
 
@@ -11,6 +11,15 @@ Não precisa instalar: é só abrir.
 
 > **"O Windows protegeu o computador"?** Isso aparece porque o Klipfy é um programa novo e ainda não tem assinatura digital paga.
 > Clique em **Mais informações** → **Executar assim mesmo**.
+
+### 📱 Android
+
+Também em **[Releases](../../releases/latest)**: baixe o `Klipfy-1.0.0-android.apk` no celular e abra.
+O Android vai pedir para **permitir instalar apps desta fonte**: permita e volte.
+Se o Play Protect avisar, toque em **Mais detalhes** → **Instalar assim mesmo**.
+Dica: no YouTube ou TikTok, toque em **Compartilhar → Klipfy** para mandar o link direto.
+
+**Requisitos:** Android 8 ou mais novo.
 
 ## O que ele faz
 
@@ -47,7 +56,8 @@ Respeite os direitos autorais e os termos de uso de cada site.
 
 ## Para desenvolvedores
 
-Projeto em C# (.NET 8, WPF). A estrutura está explicada em [ARQUITETURA.md](ARQUITETURA.md).
+- **Windows**: C# (.NET 8, WPF), na raiz deste repositório. A estrutura está explicada em [ARQUITETURA.md](ARQUITETURA.md).
+- **Android**: Kotlin + Jetpack Compose, na pasta [`android/`](android). Abra essa pasta no Android Studio.
 
 ```powershell
 # Sua versão (com modo dev, Ctrl+D)

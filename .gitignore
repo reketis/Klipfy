@@ -4,3 +4,20 @@ publish/
 publish-public/
 .vs/
 *.user
+
+# ---------- Android (pasta android/) ----------
+android/.gradle/
+android/.kotlin/
+android/.idea/
+android/build/
+android/app/build/
+android/app/release/
+android/local.properties
+android/captures/
+*.iml
+
+# Nunca subir: chave de assinatura e APKs
+*.jks
+*.keystore
+*.apk
+*.aab
