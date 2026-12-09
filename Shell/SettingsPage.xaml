@@ -1,0 +1,52 @@
+<!-- ===================================================================================== -->
+<!-- SettingsPage.xaml  =  PÁGINA "AJUSTES" (preferências gerais do Klipfy)              -->
+<!-- ===================================================================================== -->
+<UserControl x:Class="Klipfy.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{StaticResource TextBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Ajustes" Style="{StaticResource PageTitle}"/>
+            <TextBlock Style="{StaticResource PageSub}" Text="Preferências do Klipfy. Tudo é salvo na hora."/>
+
+            <Border Style="{StaticResource Box}">
+                <StackPanel>
+                    <TextBlock Text="Pasta dos downloads" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TxtFolder" Text="Downloads" Foreground="{StaticResource MutedBrush}" TextTrimming="CharacterEllipsis" Margin="0,4,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="Alterar…" Style="{StaticResource Btn}" Click="BtnPickFolder_Click"/>
+                        <Button Content="Voltar para Downloads" Style="{StaticResource GhostBtn}" Click="BtnResetFolder_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Box}">
+                <StackPanel>
+                    <TextBlock Text="Plano B contra bloqueio" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" FontSize="13" Margin="0,4,0,12"
+                               Text="Se o YouTube bloquear por suspeita de robô, o Klipfy tenta de novo usando o login do navegador escolhido. Firefox funciona melhor; Chrome, Edge e Brave precisam estar fechados."/>
+                    <WrapPanel x:Name="PnlCookies">
+                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="" Content="Desligado" Click="Cookie_Click"/>
+                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="firefox" Content="Firefox" Click="Cookie_Click"/>
+                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="chrome" Content="Chrome" Click="Cookie_Click"/>
+                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="edge" Content="Edge" Click="Cookie_Click"/>
+                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="brave" Content="Brave" Click="Cookie_Click"/>
+                        <RadioButton Style="{StaticResource Card}" GroupName="cookies" Tag="opera" Content="Opera" Click="Cookie_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource Box}">
+                <StackPanel>
+                    <TextBlock Text="Motor de download" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="TxtEngine" Text="…" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,4,0,12"/>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="BtnUpdate" Content="Atualizar agora" Style="{StaticResource GreenBtn}" Click="BtnUpdate_Click"/>
+                        <Button x:Name="BtnInstall" Content="Instalar o que falta" Style="{StaticResource GhostBtn}" Click="BtnInstall_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

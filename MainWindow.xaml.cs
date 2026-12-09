@@ -4,7 +4,7 @@
 // Este arquivo NÃO baixa nem converte nada. Ele só:
 //   - monta as abas (Baixar / Converter / Ferramentas) e as opções de formato
 //   - lê o que você escolheu na tela (link, formato, destino)
-//   - cria um RunRequest e entrega para Jobs.Execute (Core.cs)
+//   - cria um RunRequest e entrega para Jobs.Execute (Core/Jobs.cs)
 //   - recebe as mensagens do motor (Emitter) e pinta o log, a barra de progresso e os botões
 //
 // O desenho da tela (botões, caixas, cores) está em MainWindow.xaml. As duas metades formam
@@ -46,7 +46,7 @@ public partial class MainWindow : Window
             "Cole um ou vários links (um por linha): YouTube, TikTok, Instagram, X, Facebook, playlists... Cada plataforma vai para a sua subpasta. Ctrl+Enter inicia.",
             "LINKS (UM POR LINHA)",
             new[] {
-                // A Key ("best", "1080", "mp3", "m4a") é exatamente o que o switch de Jobs.Web espera.
+                // A Key ("best", "1080", "mp3", "m4a") é exatamente o que o DownloadEngine (FormatArgs) espera.
                 new Fmt("best", "Vídeo MP4 – Melhor qualidade", "com som AAC"),
                 new Fmt("1080", "Vídeo MP4 – 1080p Full HD", "com som AAC"),
                 new Fmt("mp3", "Áudio MP3", "melhor qualidade"),
@@ -275,7 +275,7 @@ public partial class MainWindow : Window
     string SelectedFormat() =>
         (PnlFormats.Children.OfType<RadioButton>().FirstOrDefault(r => r.IsChecked == true)?.Tag as string) ?? "";
 
-    // Traduz o radio de destino marcado para o texto que o motor entende (ResolveDestination em Core.cs).
+    // Traduz o radio de destino marcado para o texto que o motor entende (ResolveDestination em Core/Jobs.cs).
     string SelectedDest() =>
         RdDesktop.IsChecked == true ? "desktop" :
         RdApp.IsChecked == true ? "app" :
@@ -316,7 +316,7 @@ public partial class MainWindow : Window
         int n = 0;
         try
         {
-            var path = Jobs.FailedPath();
+            var path = DownloadEngine.FailedPath();
             if (File.Exists(path)) n = File.ReadAllLines(path).Count(l => l.Trim().Length > 0);
         }
         catch { }
@@ -338,7 +338,7 @@ public partial class MainWindow : Window
     // Coloca os links que falharam na caixa e inicia a fila com eles.
     void BtnRetry_Click(object sender, RoutedEventArgs e)
     {
-        try { TxtInput.Text = File.ReadAllText(Jobs.FailedPath()); }
+        try { TxtInput.Text = File.ReadAllText(DownloadEngine.FailedPath()); }
         catch { RefreshRetry(); return; }
         BtnGo_Click(sender, e);
     }

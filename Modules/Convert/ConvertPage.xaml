@@ -1,0 +1,67 @@
+<!-- ===================================================================================== -->
+<!-- ConvertPage.xaml  =  PÁGINA DO MÓDULO "CONVERTER" (modo usuário)                     -->
+<!-- ===================================================================================== -->
+<UserControl x:Class="Klipfy.ConvertPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{StaticResource TextBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Converter arquivos" Style="{StaticResource PageTitle}"/>
+            <TextBlock Style="{StaticResource PageSub}"
+                       Text="Transforme vídeos em MP4 universal, comprima para ocupar menos espaço ou tire só o áudio."/>
+
+            <!-- Área de arrastar e soltar. Clicar também abre o seletor de arquivos. -->
+            <Grid x:Name="DropZone" AllowDrop="True" Cursor="Hand" MinHeight="150" Background="Transparent"
+                  DragOver="DropZone_DragOver" DragLeave="DropZone_DragLeave" Drop="DropZone_Drop" MouseLeftButtonUp="DropZone_Click">
+                <Rectangle x:Name="DropRect" RadiusX="14" RadiusY="14" StrokeThickness="2" StrokeDashArray="6 4"
+                           Stroke="{StaticResource LineBrush}" Fill="{StaticResource PanelBrush}"/>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
+                    <TextBlock Text="📂" FontSize="34" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Arraste arquivos para cá" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                    <TextBlock Text="ou clique para escolher" FontSize="13" Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Arquivos escolhidos -->
+            <StackPanel x:Name="PnlConvFiles" Margin="0,12,0,0"/>
+            <Button x:Name="BtnClearFiles" Content="Limpar lista" Style="{StaticResource GhostBtn}" Padding="12,6" HorizontalAlignment="Left" Visibility="Collapsed" Click="BtnClearFiles_Click"/>
+
+            <TextBlock Text="Converter para" Style="{StaticResource Section}"/>
+            <WrapPanel x:Name="PnlConvFormat">
+                <RadioButton Style="{StaticResource Card}" GroupName="cvfmt" Tag="mp4" IsChecked="True">
+                    <StackPanel>
+                        <TextBlock Text="🎬  MP4 universal" FontWeight="SemiBold"/>
+                        <TextBlock Text="abre em qualquer aparelho" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton Style="{StaticResource Card}" GroupName="cvfmt" Tag="compact">
+                    <StackPanel>
+                        <TextBlock Text="🗜  Comprimir vídeo" FontWeight="SemiBold"/>
+                        <TextBlock Text="ocupa menos espaço" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton Style="{StaticResource Card}" GroupName="cvfmt" Tag="mp3">
+                    <StackPanel>
+                        <TextBlock Text="🎵  Áudio MP3" FontWeight="SemiBold"/>
+                        <TextBlock Text="320 kbps" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton Style="{StaticResource Card}" GroupName="cvfmt" Tag="m4a">
+                    <StackPanel>
+                        <TextBlock Text="🎵  Áudio M4A" FontWeight="SemiBold"/>
+                        <TextBlock Text="sem perder qualidade" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+                    </StackPanel>
+                </RadioButton>
+            </WrapPanel>
+
+            <TextBlock Text="Salvar em" Style="{StaticResource Section}"/>
+            <WrapPanel>
+                <RadioButton x:Name="RdConvNext" Style="{StaticResource Card}" GroupName="cvdest" IsChecked="True" Content="Junto do arquivo (pasta Downloads ao lado)"/>
+                <RadioButton x:Name="RdConvMine" Style="{StaticResource Card}" GroupName="cvdest" Content="Na minha pasta do Klipfy"/>
+            </WrapPanel>
+
+            <Button x:Name="BtnConvert" Content="🔄   Converter" Style="{StaticResource Btn}" FontSize="16" Padding="34,13" HorizontalAlignment="Left" Margin="0,10,0,0" Click="BtnConvert_Click"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
