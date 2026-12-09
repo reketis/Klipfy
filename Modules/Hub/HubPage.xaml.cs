@@ -11,7 +11,9 @@ using System.Security.Cryptography;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using QRCoder;
 
 namespace Klipfy;
 
@@ -72,8 +74,10 @@ public partial class HubPage : UserControl, IShellPage
         if (list.Count == 0)
         {
             PnlAddresses.Children.Add(new TextBlock { Text = "Este PC não está conectado a nenhuma rede.", Foreground = B("YellowBrush") });
+            QrImage.Source = null;
             return;
         }
+        QrImage.Source = Qr(list[0]);
         for (int i = 0; i < list.Count; i++)
         {
             var url = list[i];
@@ -98,6 +102,31 @@ public partial class HubPage : UserControl, IShellPage
         }
         if (list.Count > 1)
             PnlAddresses.Children.Add(new TextBlock { Text = "Tem mais de uma rede: normalmente o primeiro endereço é o do Wi-Fi de casa.", Style = (Style)FindResource("Hint"), Margin = new Thickness(2, 0, 0, 4) });
+    }
+
+    string _qrFor = "";
+    ImageSource? _qr;
+
+    /// <summary>QR Code do endereço (gera uma vez e guarda).</summary>
+    ImageSource? Qr(string url)
+    {
+        if (url == _qrFor && _qr != null) return _qr;
+        try
+        {
+            using var gen = new QRCodeGenerator();
+            using var data = gen.CreateQrCode(url, QRCodeGenerator.ECCLevel.M);
+            var png = new PngByteQRCode(data).GetGraphic(10);
+            var bi = new BitmapImage();
+            bi.BeginInit();
+            bi.CacheOption = BitmapCacheOption.OnLoad;
+            bi.StreamSource = new System.IO.MemoryStream(png);
+            bi.EndInit();
+            bi.Freeze();
+            _qrFor = url;
+            _qr = bi;
+        }
+        catch { _qr = null; }
+        return _qr;
     }
 
     async void BtnToggle_Click(object sender, RoutedEventArgs e)

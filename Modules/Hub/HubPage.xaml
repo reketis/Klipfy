@@ -43,7 +43,16 @@
                     <TextBlock Text="ABRA NO NAVEGADOR DO CELULAR OU DA TV" Style="{StaticResource Section}"/>
                     <TextBlock Style="{StaticResource Hint}" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,12"
                                Text="O aparelho precisa estar no MESMO Wi-Fi deste PC. Digite o endereço exatamente assim, com o :porta no final."/>
-                    <StackPanel x:Name="PnlAddresses"/>
+                    <DockPanel>
+                        <!-- QR Code: aponte a câmera do celular e ele abre o Hub direto -->
+                        <Border DockPanel.Dock="Left" Background="White" CornerRadius="14" Padding="10" Margin="0,0,18,8" VerticalAlignment="Top">
+                            <StackPanel>
+                                <Image x:Name="QrImage" Width="170" Height="170" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                                <TextBlock Text="Aponte a câmera do celular" FontSize="11" Foreground="#0B0D10" HorizontalAlignment="Center" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <StackPanel x:Name="PnlAddresses" VerticalAlignment="Top"/>
+                    </DockPanel>
                     <Border Style="{StaticResource Inset}" Margin="0,10,0,0">
                         <StackPanel>
                             <TextBlock Text="Vire um app na tela inicial" FontWeight="SemiBold" FontSize="13"/>
