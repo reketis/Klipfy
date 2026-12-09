@@ -215,7 +215,10 @@ internal partial class UserWindow : Window, IShell
     // ================================================================== início / fim
     async void Window_Loaded(object sender, RoutedEventArgs e)
     {
-        SetDevMode(Settings.UiMode == "dev", announce: false);
+        // Edição pública (GitHub): sem modo dev. A chave do rodapé some e o Ctrl+D não faz nada.
+        TxtVersion.Text = "Klipfy v" + AppInfo.Version;
+        if (!AppInfo.DevModeAllowed) BtnMode.Visibility = Visibility.Collapsed;
+        SetDevMode(AppInfo.DevModeAllowed && Settings.UiMode == "dev", announce: false);
         Navigate(ToolRegistry.All[0].Tag);
         LogFile.Cleanup();
         Term("klipfy", "OK", "Klipfy iniciado.");
@@ -235,7 +238,7 @@ internal partial class UserWindow : Window, IShell
             if (e.Key == Key.Escape) { CloseModal(false); e.Handled = true; }
             return;
         }
-        if (ctrl && e.Key == Key.D) { if (!_busy) SetDevMode(!_dev); e.Handled = true; }
+        if (ctrl && e.Key == Key.D) { if (!_busy && AppInfo.DevModeAllowed) SetDevMode(!_dev); e.Handled = true; }
         else if (ctrl && e.Key == Key.Enter) { (PageHost.Content as IShellPage)?.PrimaryAction(); e.Handled = true; }
         else if (e.Key == Key.F11) { ToggleFullScreen(); e.Handled = true; }
         else if (e.Key == Key.Escape && _full) { ToggleFullScreen(); e.Handled = true; }
@@ -264,7 +267,7 @@ internal partial class UserWindow : Window, IShell
     void SetDevMode(bool on, bool announce = true)
     {
         _dev = on;
-        Settings.UiMode = on ? "dev" : "user";
+        if (AppInfo.DevModeAllowed) Settings.UiMode = on ? "dev" : "user";
         TerminalDrawer.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
         EngineCard.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
         Title = on ? "Klipfy  •  MODO DEV" : "Klipfy";

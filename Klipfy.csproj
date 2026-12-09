@@ -20,7 +20,14 @@
     <!-- Ícone do arquivo .exe no Windows (o que aparece no Explorer e na barra de tarefas). -->
     <ApplicationIcon>klipfy.ico</ApplicationIcon>
     <!-- Versão do programa. -->
-    <Version>2.0.0</Version>
+    <Version>1.0.0</Version>
+    <Product>Klipfy</Product>
+    <Description>Baixa e converte vídeos e áudios (YouTube, TikTok, Instagram e outros).</Description>
+  </PropertyGroup>
+
+  <!-- Edição pública (GitHub): dotnet publish ... -p:PublicBuild=true  -> esconde o modo dev (veja Core/AppInfo.cs). -->
+  <PropertyGroup Condition="'$(PublicBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);PUBLIC_BUILD</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
